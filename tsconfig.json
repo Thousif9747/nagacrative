@@ -1,0 +1,49 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "noEmit": true,
+    "incremental": true,
+    "module": "esnext",
+    "esModuleInterop": true,
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".naga-demo-build/types/**/*.ts",
+    ".naga-demo-build/dev/types/**/*.ts",
+    ".naga-dist-build/types/**/*.ts",
+    ".naga-dist-build/dev/types/**/*.ts",
+    ".naga-gifts-build/types/**/*.ts",
+    ".naga-gifts-build/dev/types/**/*.ts",
+    ".naga-local-preview/types/**/*.ts",
+    ".naga-local-preview/dev/types/**/*.ts",
+    ".naga-verify-build/types/**/*.ts",
+    ".naga-verify-build/dev/types/**/*.ts",
+    ".naga-production-check/types/**/*.ts",
+    ".naga-production-check/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

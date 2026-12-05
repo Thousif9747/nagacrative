@@ -1,0 +1,276 @@
+{
+  "collectedOn": "2026-12-04",
+  "purpose": "Local product reference catalogue for owner review. Prices shown are source listings, not NAGA selling prices. Images and shop descriptions are not copied. Some links point to a collection or homepage when that is where the listing was verified. Chethu redirected a direct category visit to sign-in; indexed public listings were used. This is a first batch, not a complete crawl.",
+  "products": [
+    {
+      "source": "My Album Zone",
+      "product": "Magic Mug / Color Changing Mug",
+      "category": "Mugs",
+      "listedPriceInr": 500,
+      "originalPriceInr": 700,
+      "sourceSku": "SKU-14742",
+      "sourceUrl": "https://www.myalbumzone.com/products/personalized-magic-mug",
+      "specification": "Ceramic, 325 ml"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "LED Frame-A15",
+      "category": "LED frames",
+      "listedPriceInr": 900,
+      "originalPriceInr": 1200,
+      "sourceSku": "SKU-11025",
+      "sourceUrl": "https://www.myalbumzone.com/products/personalized-photo-printed-led-table-frame-64621",
+      "specification": null
+    },
+    {
+      "source": "My Album Zone",
+      "product": "DAD LED Frame - 6×8 Inch",
+      "category": "LED frames",
+      "listedPriceInr": 900,
+      "originalPriceInr": 1200,
+      "sourceSku": "SKU-11094",
+      "sourceUrl": "https://www.myalbumzone.com/products/personalized-photo-printed-led-frame-14670",
+      "specification": "6 × 8 in; 2–6 photos"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "12×18 Inch Clip-on LED Photo Frame",
+      "category": "LED frames",
+      "listedPriceInr": 2500,
+      "originalPriceInr": 3500,
+      "sourceSku": "SKU-11054",
+      "sourceUrl": "https://www.myalbumzone.com/products/personalized-photo-printed-led-frame-60749",
+      "specification": "12 × 18 in"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "Best Couple SNFLV Table Frame",
+      "category": "MDF frames",
+      "listedPriceInr": 400,
+      "originalPriceInr": 600,
+      "sourceSku": "SKU-11402",
+      "sourceUrl": "https://www.myalbumzone.com/products/personalized-photo-printed-mdf-frame-22508",
+      "specification": "About 4 × 6 in; one photo"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "Clear Acrylic Couple Keychain with Name Engraving",
+      "category": "Keychains",
+      "listedPriceInr": 300,
+      "originalPriceInr": 400,
+      "sourceSku": "SKU-13308",
+      "sourceUrl": "https://www.myalbumzone.com/products/clear-acrylic-couple-keychain-with-name-engraving-regular-price",
+      "specification": "Acrylic"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "Personalized Gift Combo with Vacuum Flask, Mug, Pen & Keychain",
+      "category": "Gift sets",
+      "listedPriceInr": 900,
+      "originalPriceInr": 1100,
+      "sourceSku": "SKU-14187",
+      "sourceUrl": "https://www.myalbumzone.com/products/personalized-gift-combo-vacuum-flask-mug-pen-keychain",
+      "specification": "500 ml flask; 11 oz mug"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "Personalized Corporate Gift Combo Set",
+      "category": "Corporate gifts",
+      "listedPriceInr": 1120,
+      "originalPriceInr": 1400,
+      "sourceSku": "SKU-14494",
+      "sourceUrl": "https://www.myalbumzone.com/products/personalized-corporate-gift-combo-set",
+      "specification": "Mug, pen, magnet, keychain and diary"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "70 Beautiful Years Birthday Acrylic Table Frame",
+      "category": "Acrylic frames",
+      "listedPriceInr": 900,
+      "originalPriceInr": 1200,
+      "sourceSku": null,
+      "sourceUrl": "https://www.myalbumzone.com/",
+      "specification": null
+    },
+    {
+      "source": "My Album Zone",
+      "product": "Birthday Pillow BP03",
+      "category": "Cushions",
+      "listedPriceInr": 500,
+      "originalPriceInr": 700,
+      "sourceSku": null,
+      "sourceUrl": "https://www.myalbumzone.com/",
+      "specification": "15 × 15 in; white satin"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "9 Pics with Clock MDF Wall Collage Frame",
+      "category": "Collage frames",
+      "listedPriceInr": 1500,
+      "originalPriceInr": 1800,
+      "sourceSku": "SKU500",
+      "sourceUrl": "https://www.myalbumzone.com/",
+      "specification": "Nine photos"
+    },
+    {
+      "source": "My Album Zone",
+      "product": "1st Year Baby Customized Cutout Frame",
+      "category": "Photo frames",
+      "listedPriceInr": 1500,
+      "originalPriceInr": 1800,
+      "sourceSku": null,
+      "sourceUrl": "https://www.myalbumzone.com/",
+      "specification": null
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Photo Keychain",
+      "category": "Keychains",
+      "listedPriceInr": 149,
+      "originalPriceInr": 250,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product/personalized-photo-keychain/",
+      "specification": "Square MDF; about 2 in"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Circle Personalized Photo Keychain",
+      "category": "Keychains",
+      "listedPriceInr": 149,
+      "originalPriceInr": 250,
+      "sourceSku": "CC75958",
+      "sourceUrl": "https://chethucreations.in/product/circle-personalized-photo-keychain/",
+      "specification": "Circle MDF; about 2 in; one photo"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Leaf Personalized Photo Keychain",
+      "category": "Keychains",
+      "listedPriceInr": 149,
+      "originalPriceInr": 250,
+      "sourceSku": "CC24525",
+      "sourceUrl": "https://chethucreations.in/product/leaf-personalized-photo-keychain/",
+      "specification": "Leaf-shaped MDF; about 2 in; one photo"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Round Magic Mirror Photo Frame",
+      "category": "Magic mirrors",
+      "listedPriceInr": 499,
+      "originalPriceInr": 600,
+      "sourceSku": "CC156855885",
+      "sourceUrl": "https://chethucreations.in/product/personalized-round-magic-mirror-photo-frame/",
+      "specification": "Round; one photo"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Rectangular Magic Mirror Photo Frame",
+      "category": "Magic mirrors",
+      "listedPriceInr": 500,
+      "originalPriceInr": 600,
+      "sourceSku": "CC187675901",
+      "sourceUrl": "https://chethucreations.in/product/personalized-rectangular-magic-mirror-photo-frame/",
+      "specification": "Portrait; one photo"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Flower-Shaped Magic Mirror Photo Frame",
+      "category": "Magic mirrors",
+      "listedPriceInr": 499,
+      "originalPriceInr": 600,
+      "sourceSku": "CC133945895",
+      "sourceUrl": "https://chethucreations.in/product/personalized-flower-shaped-magic-mirror-photo-frame/",
+      "specification": "Flower shape; one photo"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Photo Case",
+      "category": "Phone cases",
+      "listedPriceInr": 299,
+      "originalPriceInr": null,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product/photo-case/",
+      "specification": "One photo; confirm handset model"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Acrylic Photo Wall Clock",
+      "category": "Photo clocks",
+      "listedPriceInr": 1699,
+      "originalPriceInr": 1900,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": "12-photo floral layout"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Acrylic Photo Frame 8×12 Inch",
+      "category": "Acrylic frames",
+      "listedPriceInr": 799,
+      "originalPriceInr": 999,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": "8 × 12 in; 3 mm acrylic"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Acrylic Photo Frame 12×18 Inch",
+      "category": "Acrylic frames",
+      "listedPriceInr": 1299,
+      "originalPriceInr": 1500,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": "12 × 18 in; 3 mm acrylic"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Wood-Grain Pen with Stylus End",
+      "category": "Pens",
+      "listedPriceInr": 99,
+      "originalPriceInr": 199,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": null
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized White Water Bottle with Carry Handle",
+      "category": "Bottles",
+      "listedPriceInr": 799,
+      "originalPriceInr": 999,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": null
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Corporate Gift Set – A5 Diary, Pen & Water Bottle",
+      "category": "Corporate gifts",
+      "listedPriceInr": 999,
+      "originalPriceInr": 1650,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": "Black and red"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized MDF Best Couple Four-Photo Tabletop Frame",
+      "category": "MDF frames",
+      "listedPriceInr": 1400,
+      "originalPriceInr": 1800,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": "Four photos"
+    },
+    {
+      "source": "Chethu Creations",
+      "product": "Personalized Red LOVE Three-Photo Frame",
+      "category": "MDF frames",
+      "listedPriceInr": 1200,
+      "originalPriceInr": 1350,
+      "sourceSku": null,
+      "sourceUrl": "https://chethucreations.in/product-category/personalized-gifts/",
+      "specification": "Three photos"
+    }
+  ]
+}

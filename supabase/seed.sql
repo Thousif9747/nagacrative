@@ -1,0 +1,28 @@
+-- Demonstration only. Do not apply to production. All sample rows remain drafts.
+insert into public.catalog(kind,slug,title,description,image,price,position,data) values
+ ('settings','studio','NAGA Creative Studio','Your one-stop shop for customised gifts, photography and design.','',null,0,'{"location":"Malur, Karnataka"}'),
+ ('hero','wedding','Every Moment Deserves Something','From timeless photography to personalised gifts and creative designs, we bring your special moments to life.','/studio/hero.jpg',null,0,'{"emphasis":"Extraordinary.","first":"Explore Our Services","firstLink":"#services","second":"Shop Personalised Gifts","secondLink":"/gifts"}'),
+ ('division','photography','Photography & Films','Wedding, pre-wedding, birthday and family photography.','/studio/camera.jpg',null,0,'{}'),
+ ('division','gifts','Personalised Gifts','Customised mugs, frames and cushions.','/studio/mug.jpg',null,1,'{}'),
+ ('division','design','Graphic Design','Logos, invitations, banners and printing.','/studio/design.jpg',null,2,'{}'),
+ ('division','rentals','Camera Rentals','Cameras, lenses, lights and accessories.','/studio/drone.jpg',null,3,'{}'),
+ ('section','services','Explore Our Services','','',null,0,'{"type":"division"}'),
+ ('section','occasions','Shop By Occasion','Find a personalised gift for every special moment.','',null,1,'{"type":"occasion"}'),
+ ('section','packages','Featured Event Packages','Complete celebrations with decoration, photography and more.','',null,2,'{"type":"package"}'),
+ ('section','portfolio','Our Photography Portfolio','','',null,3,'{"type":"portfolio"}'),
+ ('section','gifts','Personalised Gifts','','',null,4,'{"type":"product"}'),
+ ('occasion','birthday','Birthday','','',null,0,'{}'),
+ ('occasion','anniversary','Anniversary','','',null,1,'{}'),
+ ('occasion','wedding','Wedding','','',null,2,'{}'),
+ ('category','mugs','Mugs','','',null,0,'{}'),
+ ('category','frames','Frames','','',null,1,'{}'),
+ ('category','cameras','Cameras','','',null,2,'{}'),
+ ('product','personalised-mug','Personalised Mug','Example customisable photo mug.','/studio/mug.jpg',29900,0,'{"category":"Mugs","customisable":true,"photoRequired":true,"occasions":["birthday","anniversary"]}'),
+ ('photo','wedding','Wedding Photography','Photographs and films from your wedding day.','/studio/wedding.jpg',null,0,'{}'),
+ ('package','birthday-1','Birthday Package 1','Provisional price pending owner approval.','/studio/birthday.jpg',2500000,0,'{"features":["Birthday decoration","12 × 18 inch photo frame FREE","One video editing FREE","Full photoshoot","25-sheet album"]}'),
+ ('package','birthday-2','Birthday Package 2','Birthday decoration and photography.','/studio/cake.jpg',3500000,1,'{"features":["Birthday decoration","16 × 24 inch photo frame FREE","One video editing FREE","Full photoshoot","45-sheet album"]}'),
+ ('package','wedding','Wedding Package','Unpublished package template.','',null,2,'{}'),
+ ('portfolio','wedding','Wedding','Generated demonstration photograph.','/studio/wedding.jpg',null,0,'{}'),
+ ('design','logo-design','Logo Design','Creative design for new and established businesses.','/studio/design.jpg',null,0,'{}'),
+ ('equipment','mirrorless-camera','Mirrorless Camera','Example equipment listing.','/studio/camera.jpg',250000,0,'{"category":"Cameras","deposit":1000000}')
+on conflict(kind,slug) do nothing;
