@@ -4,7 +4,7 @@ The console uses the RJ Agri management structure adapted to NAGA's light ivory/
 
 ## Owner access
 
-Only `naganck@gmail.com` is currently approved in `studio_owners`. Open `/admin/login`, choose first-time setup, create a password, and enter the verification code from Neon. All writes verify the authenticated, email-verified owner on the server. The development preview is read-only, requires `NAGA_ADMIN_PREVIEW=true`, and only works with a localhost host in development. It never authorizes mutations or works in production.
+Only `nagacreatingking123@gmail.com` is currently approved in `studio_owners`. Open `/admin/login`, choose first-time setup, create a password, and enter the verification code from Neon. All writes verify the authenticated, email-verified owner on the server. The development preview is read-only, requires `NAGA_ADMIN_PREVIEW=true`, and only works with a localhost host in development. It never authorizes mutations or works in production.
 
 ## Vercel environment
 
