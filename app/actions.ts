@@ -51,8 +51,8 @@ export async function submitRequest(form:FormData){
 }
 export async function checkout(lines:unknown){
  const auth=await session();if(!auth)return {error:'Sign in before placing your order.'};
- const slot=z.object({path:z.string().max(300).optional(),x:z.number().min(-50).max(50),y:z.number().min(-50).max(50),zoom:z.number().min(1).max(3),rotation:z.union([z.literal(0),z.literal(90),z.literal(180),z.literal(270)]),width:z.number().int().min(0),height:z.number().int().min(0)});
- const design=z.object({layout:z.enum(['frame','collage','round','mug','text']),variant:z.string().max(120),slots:z.array(slot).max(3)});
+ const slot=z.object({path:z.string().max(300).optional(),x:z.number().min(-50).max(50),y:z.number().min(-50).max(50),zoom:z.number().min(1).max(3),rotation:z.union([z.literal(0),z.literal(90),z.literal(180),z.literal(270)]),width:z.number().int().min(0),height:z.number().int().min(0),flip:z.boolean().optional()});
+ const design=z.object({layout:z.enum(['frame','collage','round','mug','text','tee','cushion','phone','keyring','acrylic','bottle','canvas']),variant:z.string().max(120),slots:z.array(slot).max(3),message:z.string().max(500).optional(),fontFamily:z.string().max(80).optional(),fontSize:z.number().min(1).max(200).optional(),textColor:z.string().max(20).optional(),textAlign:z.enum(['left','center','right']).optional(),textRotation:z.number().min(-180).max(180).optional(),textX:z.number().min(-50).max(50).optional(),textY:z.number().min(-50).max(50).optional(),template:z.string().max(80).optional()});
  const schema=z.array(z.object({id:uuid,quantity:z.number().int().min(1).max(50),message:z.string().max(500),photo:z.string().max(300).optional(),variant:z.string().max(120).optional(),design:design.optional()})).min(1).max(25);
  const cart=schema.safeParse(lines);if(!cart.success)return {error:'Check the items in your bag.'};
  const {data,error}=await auth.client.rpc('place_pickup_order',{lines:cart.data});

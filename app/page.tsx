@@ -7,6 +7,9 @@ import {Cards,Heading,paths,Shell} from '../components/store';
 import {DemoHighlights} from '../components/demo';
 import {GiftFinder,ServicePlanner} from '../components/studio-tools';
 import {StudioCarousel} from '../components/studio-carousel';
+import {CategoryRail} from '../components/category-rail';
+import {StoryJourney} from '../components/story-journey';
+import type {Entry} from '../lib/catalog';
 import {studioContact,whatsappLink} from '../lib/contact';
 import {OptimizedImage} from '../components/optimized-image';
 export const revalidate=60;
@@ -54,10 +57,11 @@ export default async function Home(){
  const {entries,demo,failed,unconfigured}=await getCatalog();
  const sections=entries.filter(e=>e.kind==='section');
  const localGifts=unconfigured?entries.filter(entry=>entry.kind==='product'):[];
+ const uniqueByTitle=(items:Entry[])=>items.filter((item,index,list)=>list.findIndex(other=>other.title.trim().toLowerCase()===item.title.trim().toLowerCase())===index);
  const allCategories=[...new Set<string>(localGifts.map(entry=>entry.data.category))];
  const orderedCategories=[...preferredCategories,...allCategories.filter(category=>!preferredCategories.includes(category))];
  const collections=orderedCategories.flatMap(category=>{
-  const products=localGifts.filter(entry=>entry.data.category===category).slice(0,4);
+  const products=uniqueByTitle(localGifts.filter(entry=>entry.data.category===category)).slice(0,4);
   return products.length?[{category,products}]:[];
  });
  const carouselSlides=homeServices.flatMap(([path,title,,image],index)=>{
@@ -76,11 +80,24 @@ export default async function Home(){
   {...giftSlide,title:'Your memories.',description:'Turn your favourite photos into gifts, or let us capture the next moment worth keeping.',image:'/studio/hamper.jpg',data:{emphasis:'Made personal.',first:'Shop personalised gifts',firstLink:'/gifts',second:'Explore the studio',secondLink:'#services',alt:'Personalised gift hamper'}},
   ...slides.filter(slide=>slide!==giftSlide),
  ]:slides;
+ const studioPromos:Entry[]=[
+  {id:'promo-gifts',kind:'hero',slug:'promo-gifts',title:'Your memories.',description:'Turn your favourite moments into meaningful gifts for the people you love.',image:'/studio/hamper.jpg',price:null,position:0,published:true,data:{emphasis:'Beautifully personalised.',first:'Personalise Your Gift',firstLink:'/gifts',second:'Explore gift collections',secondLink:'/gifts',alt:'Personalised gift hamper with a framed photograph'}},
+  {id:'promo-wedding',kind:'hero',slug:'promo-wedding',title:'Every moment.',description:'Capture your most beautiful memories with Naga Creative Studio.',image:'/studio/wedding.jpg',price:null,position:1,published:true,data:{emphasis:'Every emotion. Forever.',first:'Explore Photography',firstLink:'/photography',second:'View portfolio',secondLink:'/portfolio',alt:'Wedding photography by NAGA Creative Studio'}},
+  {id:'promo-celebrations',kind:'hero',slug:'promo-celebrations',title:'Little things.',description:'Make every celebration special with thoughtfully personalised gifts.',image:'/studio/birthday.jpg',price:null,position:2,published:true,data:{emphasis:'Big moments.',first:'Explore Gift Collections',firstLink:'/gifts',second:'Shop by occasion',secondLink:'/gifts#occasions',alt:'Birthday gifts and personalised keepsakes'}},
+  {id:'promo-rentals',kind:'hero',slug:'promo-rentals',title:'Professional gear.',description:'Explore cameras, lenses and photography equipment available for rent.',image:'/studio/camera.jpg',price:null,position:3,published:true,data:{emphasis:'Unlimited creativity.',first:'Explore Camera Rentals',firstLink:'/rentals',second:'Check availability',secondLink:'/rentals',alt:'Camera and lens rental equipment'}},
+  {id:'promo-design',kind:'hero',slug:'promo-design',title:'Creativity that',description:'Professional designs for your business, celebrations and brand.',image:'/studio/logo-design.jpg',price:null,position:4,published:true,data:{emphasis:'brings ideas to life.',first:'Explore Design Services',firstLink:'/design',second:'Request a design',secondLink:'/design',alt:'Graphic design and branding services'}},
+ ];
+ const heroSlides:Entry[]=[...slides,...studioPromos].filter((slide,index,list)=>list.findIndex(item=>item.id===slide.id)===index).slice(0,5);
+ const categoryItems=collections.map(({category,products})=>({name:category,image:products[0].image,href:'/gifts?category='+encodeURIComponent(category),count:localGifts.filter(entry=>entry.data.category===category).length}));
+ const quickShop=uniqueByTitle([...featuredProducts,...collections.flatMap(collection=>collection.products)]).slice(0,8);
  return <Shell entries={entries} demo={demo}><div className={localGifts.length?'wrap naga-modern-home':'wrap'}>{!localGifts.length&&<Hero slides={homeSlides}/>}{failed&&<p role="alert">Studio content is temporarily unavailable.</p>}
  {sections.map(section=>{const type=String(section.data.type);const selected=Array.isArray(section.data.entries)?section.data.entries:[];const items=entries.filter(e=>e.kind===type&&(!selected.length||selected.includes(e.slug)));return <section id={type==='division'?'services':section.slug} key={section.id} className={'home-section section-'+type}>{type!=='division'&&<Heading title={section.title} description={section.description} href={section.data.href||paths[type]} label={section.data.linkLabel||(type==='package'?'View All Packages':type==='portfolio'?'View Full Gallery':undefined)}/>} {section.image&&<img className="section-image" src={section.image} alt={section.data.alt||''} loading="lazy"/>}{['page','faq','testimonial'].includes(type)?<div className="records">{items.map(item=><article className="panel" key={item.id}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>:<Cards type={type} entries={items} scrollLabel={["product","equipment","design","portfolio"].includes(type)?section.title:undefined} grid={type==='product'}/>} {demo&&<DemoHighlights type={type}/>}</section>})}
  {!sections.length&&!localGifts.length&&<section className="empty"><h1>NAGA Creative Studio</h1><p>The studio is preparing its catalogue.</p></section>}
  {localGifts.length>0&&<>
-  <section className="editorial-hero"><div className="editorial-hero-copy"><span className="eyebrow">NAGA / GIFTS • PHOTOGRAPHY • DESIGN</span><h1>Small details.<br/>Big <em>feelings.</em></h1><p>Gifts with your story. Photos with your people.<br/>A little creativity, made just for you.</p><div className="actions"><a className="button" href="#gift-finder">Find your gift <ArrowUpRight size={18}/></a><a className="text-action" href="#gift-finder">Not sure? Try the gift finder →</a></div><span className="hero-location">Made personal in Malur, Karnataka</span></div><HeroServices slides={slides.length?slides.map(slide=>({title:slide.title,caption:slide.data.caption||slide.description,image:slide.image,href:slide.data.href||slide.data.firstLink||'/gifts'})):undefined}/></section><div className="trust-strip"><span>✓ Made personal in Malur</span><span>✓ Proof approved before printing</span><span>✓ Studio pickup in 2–3 days</span><span>✓ Gifts, photography &amp; design</span></div><div className="studio-ribbon"><span>Made for gifting</span><span>Designed around you</span><span>Captured with care</span><span>Meet your local creative studio ↗</span></div>{adPlacement('top')}<GiftFinder products={collections.map(({category,products})=>({title:products[0].title,slug:products[0].slug,image:products[0].image,price:products[0].price||0,category}))}/><ServicePlanner phone={phone}/>
+  <section className="editorial-hero"><div className="editorial-hero-copy"><span className="eyebrow">NAGA / GIFTS • PHOTOGRAPHY • DESIGN</span><h1>Small details.<br/>Big <em>feelings.</em></h1><p>Gifts with your story. Photos with your people.<br/>A little creativity, made just for you.</p><div className="actions"><a className="button" href="#gift-finder">Find your gift <ArrowUpRight size={18}/></a><a className="text-action" href="#gift-finder">Not sure? Try the gift finder →</a></div><span className="hero-location">Made personal in Malur, Karnataka</span></div><HeroServices slides={slides.length?slides.map(slide=>({title:slide.title,caption:slide.data.caption||slide.description,image:slide.image,href:slide.data.href||slide.data.firstLink||'/gifts'})):undefined}/></section><div className="trust-strip"><span>✓ Made personal in Malur</span><span>✓ Proof approved before printing</span><span>✓ Studio pickup in 2–3 days</span><span>✓ Gifts, photography &amp; design</span></div><div className="studio-ribbon"><span>Made for gifting</span><span>Designed around you</span><span>Captured with care</span><span>Meet your local creative studio ↗</span></div>
+  <CategoryRail categories={categoryItems} label="Shop by category"/>
+  {heroSlides.length>1&&<Hero slides={heroSlides}/>}
+  {adPlacement('top')}<GiftFinder products={collections.map(({category,products})=>({title:products[0].title,slug:products[0].slug,image:products[0].image,price:products[0].price||0,category}))}/><ServicePlanner phone={phone}/>
   <section id="services" className="home-section studio-services">
    <Heading title="Explore the studio"/>
    <div className="studio-service-grid">{homeServices.map(([path,title,description,image,Icon])=>
@@ -92,7 +109,8 @@ export default async function Home(){
   <section className="home-section studio-gift-categories"><Heading title="Find a gift that feels like them" href="/gifts" label="Shop all gifts"/><nav className="studio-category-grid" aria-label="Gift categories">{collections.slice(0,8).map(({category,products})=><Link className="studio-category" key={category} href={'/gifts?category='+encodeURIComponent(category)}><img src={products[0].image} alt="" width={120} height={84} loading="lazy" decoding="async"/><span>{category}</span></Link>)}</nav></section>
   {adPlacement('middle')}
   <StudioCarousel slides={carouselSlides}/>
-  <section className="home-section"><Heading title="Little things. Made yours." description="Explore personalised keepsakes from across the studio." href="/gifts" label="Browse all products"/><Cards type="product" entries={featuredProducts.length?featuredProducts:collections.slice(0,8).map(collection=>collection.products[0])} scrollLabel="Personalised product picks"/></section>
+  <StoryJourney/>
+  <section id="quick-shop" className="home-section quick-shop"><Heading title="Quick Shop" description="Personalised keepsakes from across the studio, ready to make yours." href="/gifts" label="Browse all products"/><Cards type="product" entries={quickShop} grid/></section>
   <section className="home-section"><Heading title="Photography Inspiration" description="Explore styles for weddings, celebrations and family portraits." href="/portfolio" label="View gallery"/><Cards type="portfolio" entries={entries.filter(e=>e.kind==='portfolio')} scrollLabel="Photography inspiration"/></section>
   <section id="service-specialties" className="home-section studio-specialties">
    <Heading title="What we do at NAGA" description="Explore each service and tell us what you have in mind."/>

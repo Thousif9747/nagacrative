@@ -4,29 +4,66 @@ import {Entry,money} from '../lib/catalog';
 import {studioContact,studioMapEmbed,studioMaps,whatsappLink} from '../lib/contact';
 import {Favorite,ScrollCards} from './client';
 import {OptimizedImage} from './optimized-image';
-const nav=[['Home','/'],['Photography','/photography'],['Packages','/packages'],['Gifts Store','/gifts'],['Graphic Design','/design'],['Camera Rentals','/rentals'],['Portfolio','/portfolio'],['Contact','/contact']];
+import {SearchBox} from './search-box';
+import {CartIconLink} from './cart-count';
+import {LanguageSelector} from './language-selector';
+import {T} from './t';
+type Route={name:string;path:string;key?:string};
+const nav:Route[]=[
+ {name:'Home',path:'/',key:'nav.home'},
+ {name:'Photography',path:'/photography',key:'nav.photography'},
+ {name:'Packages',path:'/packages',key:'nav.packages'},
+ {name:'Gifts Store',path:'/gifts',key:'nav.gifts'},
+ {name:'Graphic Design',path:'/design',key:'nav.design'},
+ {name:'Camera Rentals',path:'/rentals',key:'nav.rentals'},
+ {name:'Portfolio',path:'/portfolio',key:'nav.portfolio'},
+ {name:'Contact',path:'/contact',key:'nav.contact'},
+];
+const iconFor=(kind:string)=>kind==='product'?Gift:kind==='photo'?Camera:kind==='design'?PencilRuler:Aperture;
 export function Shell({entries,demo,children}:{entries:Entry[];demo:boolean;children:React.ReactNode}){
  const studio=entries.find(e=>e.kind==='settings'),links=entries.filter(e=>e.kind==='navigation');
  const phone=studio?.data.phone||studioContact.phone;
  const whatsapp=studio?.data.whatsapp||phone;
  const address=studio?.data.address||studioContact.address;
  const directions=studio?.data.maps||studioMaps(address);
- const routes=links.length?links.map(e=>[e.title,e.data.href]):nav;
+ const announcement=typeof studio?.data.announcement==='string'?studio.data.announcement:'Gifts & Graphic Studio';
+ const announcementHref=typeof studio?.data.announcementHref==='string'?studio.data.announcementHref:'';
+ const announcementVisible=studio?.data.announcementVisible!==false;
+ const routes:Route[]=links.length?links.map(e=>({name:e.title,path:e.data.href})):nav;
+ const searchItems=entries.filter(e=>['product','equipment','design','package','photo','portfolio'].includes(e.kind)).slice(0,400).map(e=>({title:e.title,href:(paths[e.kind]||'/pages')+'/'+e.slug,category:typeof e.data.category==='string'?e.data.category:undefined,image:e.image||undefined,keywords:e.description}));
  const brand=<><Camera size={39}/><span>{studio?.title&&studio.title!=='NAGA Creative Studio'?studio.title:<><b>NAGA</b><small>CREATIVE STUDIO</small></>}</span></>;
- return <><div className="top"><div className="wrap topline"><span><MapPin size={15}/> {studio?.data.location||'Malur, Karnataka'}</span>{studio?.data.hours&&<span>{studio.data.hours}</span>}<span className="push">{studio?.data.announcement||'Gifts & Graphic Studio'}</span><a href={'tel:'+phone.replace(/[^+0-9]/g,'')}>{phone}</a><a href={whatsappLink(whatsapp,'Hello NAGA Creative Studio, I have an enquiry.')} target='_blank' rel='noopener noreferrer'>WhatsApp</a></div></div>
- <header><div className="wrap header"><details className="mobile-menu"><summary aria-label="Menu"><Menu/></summary><nav>{routes.map(([name,path])=><Link key={path} href={path}>{name}</Link>)}</nav></details><Link href="/" className="brand">{studio?.image?<img src={studio.image} alt={studio.title}/>:brand}</Link><nav className="desktop-nav">{routes.map(([name,path])=><Link key={path} href={path}>{name}</Link>)}</nav><div className="header-icons"><Link href="/search" aria-label="Search"><Search size={20}/></Link><Link href="/account" aria-label="Account"><User size={20}/></Link><Link href="/wishlist" className="wishlist-link" aria-label="Wishlist"><Heart size={20}/></Link><Link href="/cart" aria-label="Shopping bag"><ShoppingBag size={20}/></Link></div></div></header>
+ const enquiry=whatsappLink(whatsapp,'Hello NAGA Creative Studio, I have an enquiry.');
+ return <><div className="top"><div className="wrap topline"><span><MapPin size={15}/> {studio?.data.location||'Malur, Karnataka'}</span>{studio?.data.hours&&<span>{studio.data.hours}</span>}<span className="push">{announcementVisible&&(announcementHref?<a href={announcementHref}>{announcement}</a>:announcement)}</span><a href={'tel:'+phone.replace(/[^+0-9]/g,'')}>{phone}</a><a href={enquiry} target='_blank' rel='noopener noreferrer'><T k="header.whatsapp">WhatsApp</T></a></div></div>
+ <header>
+  <div className="wrap header">
+   <details className="mobile-menu"><summary aria-label="Menu"><Menu/></summary><nav aria-label="Mobile navigation">{routes.map(route=><Link key={route.path} href={route.path}>{route.key?<T k={route.key}>{route.name}</T>:route.name}</Link>)}</nav></details>
+   <Link href="/" className="brand">{studio?.image?<img src={studio.image} alt={studio.title}/>:brand}</Link>
+   <div className="header-search"><SearchBox items={searchItems}/></div>
+   <div className="header-icons">
+    <LanguageSelector/>
+    <Link href="/account" aria-label="Account"><User size={20}/></Link>
+    <Link href="/wishlist" className="wishlist-link" aria-label="Wishlist"><Heart size={20}/></Link>
+    <CartIconLink demo={demo}/>
+   </div>
+  </div>
+  <div className="wrap header-nav-row">
+   <nav className="desktop-nav" aria-label="Primary navigation">{routes.map(route=><Link key={route.path} href={route.path}>{route.key?<T k={route.key}>{route.name}</T>:route.name}</Link>)}</nav>
+   <a className="header-whatsapp" href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden/><T k="header.whatsapp">WhatsApp</T></a>
+  </div>
+ </header>
  {demo&&<div className="demo">Studio preview · Sample imagery and rates</div>}
  <main>{children}</main>
-  <a className="mobile-whatsapp" href={whatsappLink(whatsapp,'Hello NAGA Creative Studio, I have an enquiry.')} target="_blank" rel="noopener noreferrer" aria-label="Chat with NAGA Creative Studio on WhatsApp"><MessageCircle size={20} aria-hidden/>Chat</a>
+  <a className="mobile-whatsapp" href={enquiry} target="_blank" rel="noopener noreferrer" aria-label="Chat with NAGA Creative Studio on WhatsApp"><MessageCircle size={20} aria-hidden/>Chat</a>
+  <LanguageSelector variant="floating"/>
  <footer id="studio-footer">
   <div className="wrap foot studio-footer">
-   <div className="footer-brand"><Link href="/" className="brand">{brand}</Link><p>{studio?.description||'Gifts & Graphic Studio · Malur, Karnataka'}</p><Link href="/admin/login" className="footer-contact">Admin login <ArrowRight size={16} aria-hidden/></Link></div>
-   <div><h2>Explore the studio</h2><nav aria-label="Footer navigation">{routes.slice(1).map(([label,href])=><Link key={href} href={href}>{label}</Link>)}{entries.filter(e=>e.kind==='page').map(e=><Link key={e.id} href={'/pages/'+e.slug}>{e.title}</Link>)}</nav></div>
-   <div><h2>Visit &amp; contact</h2><address><MapPin size={18} aria-hidden/><span>{address}</span></address>{studio?.data.hours&&<p>{studio.data.hours}</p>}<a className="footer-contact" href={'tel:'+phone.replace(/[^+0-9]/g,'')}><Phone size={17} aria-hidden/>{phone}</a><a className="footer-contact" href={whatsappLink(whatsapp,'Hello NAGA Creative Studio, I have an enquiry.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden/>Chat on WhatsApp</a></div>
-   <div className="footer-location"><h2>Find us on the map</h2><iframe title="Map of NAGA Creative Studio in Malur" src={studioMapEmbed(address)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/><a className="footer-contact" href={directions} target="_blank" rel="noopener noreferrer">Get directions <ArrowRight size={16} aria-hidden/></a></div>
+   <div className="footer-brand"><Link href="/" className="brand">{brand}</Link><p>{studio?.description||'Gifts & Graphic Studio · Malur, Karnataka'}</p><Link href="/admin/login" className="footer-contact">Admin login <ArrowRight size={16} aria-hidden/></Link><div className="footer-language"><span><T k="footer.language">Language</T></span><LanguageSelector variant="inline"/></div></div>
+   <div><h2><T k="footer.explore">Explore the studio</T></h2><nav aria-label="Footer navigation">{routes.slice(1).map(route=><Link key={route.path} href={route.path}>{route.key?<T k={route.key}>{route.name}</T>:route.name}</Link>)}{entries.filter(e=>e.kind==='page').map(e=><Link key={e.id} href={'/pages/'+e.slug}>{e.title}</Link>)}</nav></div>
+   <div><h2><T k="footer.visit">Visit &amp; contact</T></h2><address><MapPin size={18} aria-hidden/><span>{address}</span></address>{studio?.data.hours&&<p>{studio.data.hours}</p>}<a className="footer-contact" href={'tel:'+phone.replace(/[^+0-9]/g,'')}><Phone size={17} aria-hidden/>{phone}</a><a className="footer-contact" href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden/><T k="footer.chat">Chat on WhatsApp</T></a></div>
+   <div className="footer-location"><h2><T k="footer.map">Find us on the map</T></h2><iframe title="Map of NAGA Creative Studio in Malur" src={studioMapEmbed(address)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/><a className="footer-contact" href={directions} target="_blank" rel="noopener noreferrer">Get directions <ArrowRight size={16} aria-hidden/></a></div>
   </div>
  </footer>
- <nav className="bottom" aria-label="Mobile navigation">{[[House,'Home','/'],[Gift,'Shop','/gifts'],[CalendarDays,'Bookings','/bookings'],[Package,'Orders','/orders'],[User,'Account','/account']].map(([Icon,label,path])=>{const Glyph=Icon as typeof House;return <Link key={String(path)} href={String(path)}><Glyph size={20}/>{String(label)}</Link>})}</nav></>;
+ <nav className="bottom" aria-label="Mobile navigation">{[[House,'Home','/','nav.home'],[Gift,'Shop','/gifts','nav.shop'],[CalendarDays,'Bookings','/bookings','nav.bookings'],[Package,'Orders','/orders','nav.orders'],[User,'Account','/account','nav.account']].map(([Icon,label,path,key])=>{const Glyph=Icon as typeof House;return <Link key={String(path)} href={String(path)}><Glyph size={20}/><T k={String(key)}>{String(label)}</T></Link>})}</nav></>;
 }
 export function Media({entry}:{entry:Entry}){
  const focusY=typeof entry.data.focusY==='number'?Math.min(100,Math.max(0,entry.data.focusY)):50;
@@ -39,14 +76,14 @@ export function Cards({type,entries,scrollLabel,grid}:{type:string;entries:Entry
  if(type==='occasion'){const icons=[Cake,Heart,Sparkles,Heart,Flower2,Gift,Gift,Briefcase];return <div className="occasions">{entries.map((e,i)=>{const Icon=icons[i%icons.length];return <Link key={e.id} href={'/gifts?occasion='+encodeURIComponent(e.slug)}><Icon size={27}/>{e.title}</Link>})}</div>}
  const cards=entries.map((e,i)=>{
  const link=type==='division'?'/'+e.slug:(paths[type]||'/pages')+'/'+e.slug;
- const Icon=[Camera,Gift,PencilRuler,Aperture][i%4];
+ const Icon=iconFor(type);
  return <article key={e.id} className="card"><Link href={link} className="card-img"><Media entry={e}/></Link>{type==='product'&&<Favorite id={e.id}/>}<div className="card-copy">
  <Link className="card-title" href={link}>{type==='division'&&<span className="badge-icon"><Icon size={19}/></span>}{e.title}</Link>
  {e.data.reference&&<p>{e.data.category}</p>}
- {e.price!==null&&<strong className="price">{e.data.reference&&<small>From </small>}{money(e.price)}{type==='equipment'&&<small> / day</small>}</strong>}
+ {e.price!==null&&<strong className="price">{e.data.reference&&<small><T k="common.from">From</T>{' '}</small>}{money(e.price)}{type==='equipment'&&<small> / day</small>}</strong>}
  {type==='product'&&e.price!==null&&typeof e.data.originalPrice==='number'&&e.data.originalPrice>e.price&&<p><del className="was">{money(e.data.originalPrice)}</del><span className="discount">{Math.round((1-e.price/e.data.originalPrice)*100)}% off</span></p>}
  {type==='product'&&Array.isArray(e.data.variants)&&e.data.variants.length>0&&<p>{e.data.variants.join(' · ')}</p>}
- {type==='product'&&e.data.customisable&&<Link href={link} className="button outline compact">Personalise <ArrowRight size={14}/></Link>}
+ {type==='product'&&e.data.customisable&&<Link href={link} className="button outline compact"><T k="common.personalise">Personalise</T> <ArrowRight size={14}/></Link>}
  {type==='division'&&<p>{e.description}</p>}
  {type==='package'&&Array.isArray(e.data.features)&&<ul className="checks">{e.data.features.map((f:string)=><li key={f}><Check size={14}/>{f}</li>)}</ul>}
  {['package','equipment','photo','design'].includes(type)&&<Link className={'button compact '+(type==='package'?'gold':'')} href={link}>{type==='package'?'Book Now':type==='equipment'?'Book Rental':type==='design'?'Request a Design':'View Service'} <ArrowRight size={14}/></Link>}
@@ -54,6 +91,4 @@ export function Cards({type,entries,scrollLabel,grid}:{type:string;entries:Entry
  if(grid)return <div className={'cards uniform-grid '+type}>{cards}</div>;
   return scrollLabel?<ScrollCards label={scrollLabel} kind={type}>{cards}</ScrollCards>:<div className={'cards '+type}>{cards}</div>;
 }
-export function Heading({title,description,href,label}:{title:string;description?:string;href?:string;label?:string}){return <div className="section-heading"><div><h2>{title}</h2>{description&&<p>{description}</p>}</div>{href&&<Link href={href}>{label||'View All'} <ArrowRight size={16}/></Link>}</div>}
-
-
+export function Heading({title,description,href,label}:{title:string;description?:string;href?:string;label?:string}){return <div className="section-heading"><div><h2>{title}</h2>{description&&<p>{description}</p>}</div>{href&&<Link href={href}>{label||<T k="common.viewAll">View All</T>} <ArrowRight size={16}/></Link>}</div>}
