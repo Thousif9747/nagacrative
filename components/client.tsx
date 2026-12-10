@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useId,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight,Heart,Pause,Play,WifiOff} from 'lucide-react';
+import {ContentText} from './content-text';
 import type {Entry} from '../lib/catalog';
 import {OptimizedImage} from './optimized-image';
 export function Pwa(){
@@ -58,8 +59,8 @@ export function Hero({slides}:{slides:Entry[]}){
   onTouchEnd={event=>{const end=event.changedTouches[0]?.clientX;if(touch.current!==null&&end!==undefined&&Math.abs(end-touch.current)>40)move(end<touch.current?1:-1);touch.current=null}}>
  <div className="hero-copy" key={'copy-'+slide.id}>
   <span className="eyebrow">NAGA CREATIVE STUDIO · MALUR</span>
-  <h1>{slide.title}{copy.emphasis&&<><br/><em>{copy.emphasis}</em></>}</h1>
-  <p>{slide.description}</p>
+  <h1><ContentText fallback={slide.title} translations={slide.data.translations}/>{copy.emphasis&&<><br/><em>{copy.emphasis}</em></>}</h1>
+  <p><ContentText fallback={slide.description} translations={slide.data.translations} field="description"/></p>
   <div className="actions">{copy.first&&<a className="button" href={copy.firstLink}>{copy.first} <span aria-hidden>→</span></a>}{copy.second&&<a className="button outline" href={copy.secondLink}>{copy.second}</a>}</div>
  </div>
  {slide.image&&<picture key={'slide-'+slide.id} className="hero-slide-media">{copy.mobileImage&&<source media="(max-width:650px)" srcSet={copy.mobileImage}/>}<OptimizedImage src={slide.image} alt={copy.alt||''} sizes="(max-width: 650px) 100vw, 56vw" priority={index===0}/></picture>}

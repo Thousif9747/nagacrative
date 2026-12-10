@@ -5,7 +5,7 @@ export async function GET(_request:Request,{params}:{params:Promise<{id:string}>
  const {id}=await params;
  if(!/^[0-9a-f-]{36}$/.test(id))return new Response('Not found',{status:404});
  const path='/media/'+id,sql=studioSql();
- const publicRows=await sql`select id from studio_catalog where published and (image=${path} or data->'gallery' ? ${path}) and (kind<>'advertisement' or ((nullif(data->>'startsAt','') is null or (data->>'startsAt')::timestamptz<=now()) and (nullif(data->>'endsAt','') is null or (data->>'endsAt')::timestamptz>=now()))) limit 1`;
+ const publicRows=await sql`select id from studio_catalog where published and (image=${path} or data->'gallery' ? ${path} or data->>'mobileImage'=${path} or exists (select 1 from jsonb_array_elements(case when jsonb_typeof(data->'personalisation'->'views')='array' then data->'personalisation'->'views' else '[]'::jsonb end) as view where view->>'mockup'=${path} or view->>'overlay'=${path} or view->>'mask'=${path})) and (kind<>'advertisement' or ((nullif(data->>'startsAt','') is null or (data->>'startsAt')::timestamptz<=now()) and (nullif(data->>'endsAt','') is null or (data->>'endsAt')::timestamptz>=now()))) limit 1`;
  const publicImage=publicRows.length>0;
  if(!publicImage&&!await studioOwner())return new Response('Not found',{status:404});
  const rows=await sql`select * from studio_media where id=${id}`;

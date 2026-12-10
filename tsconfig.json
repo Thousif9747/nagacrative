@@ -43,7 +43,9 @@
     ".naga-production-check/types/**/*.ts",
     ".naga-production-check/dev/types/**/*.ts",
     ".naga-admin-check/types/**/*.ts",
-    ".naga-admin-check/dev/types/**/*.ts"
+    ".naga-admin-check/dev/types/**/*.ts",
+    ".naga-upgrade-build/types/**/*.ts",
+    ".naga-upgrade-build/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

@@ -62,7 +62,16 @@ export async function getCatalog(){
  if(process.env.NAGA_DEMO==='true')return {entries:sample,demo:true,failed:false};
  if(process.env.DATABASE_URL){
   try{const {studioSql}=await import('./neon');const rows=await studioSql()`select * from studio_catalog where published order by position,created_at`;return {entries:rows.map(row=>({...row,price:row.price===null?null:Number(row.price)})) as Entry[],demo:false,failed:false,unconfigured:true};}
-  catch(error){console.error('Studio catalogue unavailable',error instanceof Error?error.message:'Unknown error');return {entries:[] as Entry[],demo:false,failed:true,unconfigured:true};}
+  catch(error){
+   console.error('Studio catalogue unavailable',error instanceof Error?error.message:'Unknown error');
+   if(process.env.NODE_ENV==='development'){
+    const {loadReferenceEntries}=await import('./reference-catalogue');
+    const referenceEntries=await loadReferenceEntries();
+    const studioEntries=sample.filter(e=>['hero','division','photo','design','portfolio','equipment'].includes(e.kind));
+    return {entries:[...studioEntries,...referenceEntries],demo:false,failed:false,unconfigured:true};
+   }
+   return {entries:[] as Entry[],demo:false,failed:true,unconfigured:true};
+  }
  }
  const client=publicDb();
  if(!client){

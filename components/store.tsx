@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import {ProductCardActions} from './product-card-actions';
+import {ContentText} from './content-text';
 import {ArrowRight,Camera,Gift,PencilRuler,Aperture,MapPin,Search,User,ShoppingBag,CalendarDays,House,Package,Menu,Cake,Heart,Sparkles,Flower2,Briefcase,Check,Phone,MessageCircle} from 'lucide-react';
 import {Entry,money} from '../lib/catalog';
 import {studioContact,studioMapEmbed,studioMaps,whatsappLink} from '../lib/contact';
@@ -78,13 +80,13 @@ export function Cards({type,entries,scrollLabel,grid}:{type:string;entries:Entry
  const link=type==='division'?'/'+e.slug:(paths[type]||'/pages')+'/'+e.slug;
  const Icon=iconFor(type);
  return <article key={e.id} className="card"><Link href={link} className="card-img"><Media entry={e}/></Link>{type==='product'&&<Favorite id={e.id}/>}<div className="card-copy">
- <Link className="card-title" href={link}>{type==='division'&&<span className="badge-icon"><Icon size={19}/></span>}{e.title}</Link>
+ <Link className="card-title" href={link}>{type==='division'&&<span className="badge-icon"><Icon size={19}/></span>}<ContentText fallback={e.title} translations={e.data.translations}/></Link>
  {e.data.reference&&<p>{e.data.category}</p>}
  {e.price!==null&&<strong className="price">{e.data.reference&&<small><T k="common.from">From</T>{' '}</small>}{money(e.price)}{type==='equipment'&&<small> / day</small>}</strong>}
  {type==='product'&&e.price!==null&&typeof e.data.originalPrice==='number'&&e.data.originalPrice>e.price&&<p><del className="was">{money(e.data.originalPrice)}</del><span className="discount">{Math.round((1-e.price/e.data.originalPrice)*100)}% off</span></p>}
  {type==='product'&&Array.isArray(e.data.variants)&&e.data.variants.length>0&&<p>{e.data.variants.join(' · ')}</p>}
- {type==='product'&&e.data.customisable&&<Link href={link} className="button outline compact"><T k="common.personalise">Personalise</T> <ArrowRight size={14}/></Link>}
- {type==='division'&&<p>{e.description}</p>}
+ {type==='product'&&<ProductCardActions product={{id:e.id,slug:e.slug,title:e.title,description:e.description,image:e.image,price:e.price,customisable:Boolean(e.data.customisable),variants:Array.isArray(e.data.variants)?e.data.variants:[],available:e.data.available!==false&&e.data.stock!==0,translations:e.data.translations}}/>}
+ {type==='division'&&<p><ContentText fallback={e.description} translations={e.data.translations} field="description"/></p>}
  {type==='package'&&Array.isArray(e.data.features)&&<ul className="checks">{e.data.features.map((f:string)=><li key={f}><Check size={14}/>{f}</li>)}</ul>}
  {['package','equipment','photo','design'].includes(type)&&<Link className={'button compact '+(type==='package'?'gold':'')} href={link}>{type==='package'?'Book Now':type==='equipment'?'Book Rental':type==='design'?'Request a Design':'View Service'} <ArrowRight size={14}/></Link>}
  </div></article>});
