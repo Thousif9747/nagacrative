@@ -15,7 +15,19 @@ import {studioContact,whatsappLink} from '../lib/contact';
 import {OptimizedImage} from '../components/optimized-image';
 export const revalidate=60;
 const preferredCategories=['Photo frames','Mugs','Keyrings','Magic mirrors','Cushions','Gift sets','Apparel','Bottles & flasks'];
-const categoryPhoto=(category:string)=>{const name=category.toLowerCase();if(name.includes('mug'))return '/studio/mug.jpg';if(name.includes('frame'))return '/studio/frame.jpg';if(name.includes('keyring'))return '/studio/keyring.jpg';if(name.includes('mirror'))return '/studio/mirror.jpg';if(name.includes('cushion')||name.includes('pillow'))return '/studio/cushion.jpg';if(name.includes('apparel')||name.includes('shirt'))return '/studio/tee.jpg';if(name.includes('bottle')||name.includes('flask'))return '/studio/personalised-bottle.jpg';if(name.includes('phone'))return '/studio/phone-case.jpg';if(name.includes('gift')||name.includes('corporate'))return '/studio/hamper.jpg';return '/studio/hamper.jpg'};
+const categoryPhoto=(category:string)=>{
+ const name=category.toLowerCase();
+ const photos:[string,string][]=[
+  ['mug','mug.jpg'],['frame','frame.jpg'],['keyring','keyring.jpg'],['mirror','mirror.jpg'],
+  ['cushion','cushion.jpg'],['pillow','cushion.jpg'],['apparel','tee.jpg'],['shirt','tee.jpg'],
+  ['bottle','personalised-bottle.jpg'],['flask','personalised-bottle.jpg'],['phone','phone-case.jpg'],
+  ['clock','gift-awards.jpg'],['chocolate','gift-chocolates.jpg'],['small gift','gift-badges.jpg'],
+  ['led','led-table-frame.jpg'],['gift set','corporate-desk-set.jpg'],['corporate','corporate-desk-set.jpg'],
+  ['stationery','gift-stationery.jpg'],['name board','name-board.jpg'],['calendar','calendar.jpg'],
+  ['electronic','gift-electronics.jpg'],['other gift','gift-plush.jpg'],['gift','hamper.jpg'],
+ ];
+ return '/studio/'+(photos.find(([term])=>name.includes(term))?.[1]||'hamper.jpg');
+};
 const collectionHeadlines:Record<string,string>={
  'Photo frames':'Give your memories a frame',
  Mugs:'Make their morning',
