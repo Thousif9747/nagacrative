@@ -22,7 +22,7 @@ const nav:Route[]=[
  {name:'Contact',path:'/contact',key:'nav.contact'},
 ];
 const iconFor=(kind:string)=>kind==='product'?Gift:kind==='photo'?Camera:kind==='design'?PencilRuler:Aperture;
-export function Shell({entries,demo,children}:{entries:Entry[];demo:boolean;children:React.ReactNode}){
+export function Shell({entries,demo,children,home=false}:{entries:Entry[];demo:boolean;children:React.ReactNode;home?:boolean}){
  const studio=entries.find(e=>e.kind==='settings'),links=entries.filter(e=>e.kind==='navigation');
  const phone=studio?.data.phone||studioContact.phone;
  const whatsapp=studio?.data.whatsapp||phone;
@@ -33,15 +33,16 @@ export function Shell({entries,demo,children}:{entries:Entry[];demo:boolean;chil
  const announcementVisible=studio?.data.announcementVisible!==false;
  const routes:Route[]=links.length?links.map(e=>({name:e.title,path:e.data.href})):nav;
  const searchItems=entries.filter(e=>['product','equipment','design','package','photo','portfolio'].includes(e.kind)).slice(0,400).map(e=>({title:e.title,href:(paths[e.kind]||'/pages')+'/'+e.slug,category:typeof e.data.category==='string'?e.data.category:undefined,image:e.image||undefined,keywords:e.description}));
- const brand=<><Camera size={39}/><span>{studio?.title&&studio.title!=='NAGA Creative Studio'?studio.title:<><b>NAGA</b><small>CREATIVE STUDIO</small></>}</span></>;
- const enquiry=whatsappLink(whatsapp,'Hello NAGA Creative Studio, I have an enquiry.');
+ const brand=<><img src={studio?.image||'/studio/nck-logo.png'} alt="NCK Creative Studio logo"/><span><b>NCK</b><small>CREATIVE STUDIO</small></span></>;
+ const enquiry=whatsappLink(whatsapp,'Hello NCK Creative Studio, I have an enquiry.');
  return <><div className="top"><div className="wrap topline"><span><MapPin size={15}/> {studio?.data.location||'Malur, Karnataka'}</span>{studio?.data.hours&&<span>{studio.data.hours}</span>}<span className="push">{announcementVisible&&(announcementHref?<a href={announcementHref}>{announcement}</a>:announcement)}</span><a href={'tel:'+phone.replace(/[^+0-9]/g,'')}>{phone}</a><a href={enquiry} target='_blank' rel='noopener noreferrer'><T k="header.whatsapp">WhatsApp</T></a></div></div>
- <header>
+ <header className={home?'nck-home-header':undefined}>
   <div className="wrap header">
    <details className="mobile-menu"><summary aria-label="Menu"><Menu/></summary><nav aria-label="Mobile navigation">{routes.map(route=><Link key={route.path} href={route.path}>{route.key?<T k={route.key}>{route.name}</T>:route.name}</Link>)}</nav></details>
-   <Link href="/" className="brand">{studio?.image?<img src={studio.image} alt={studio.title}/>:brand}</Link>
+   <Link href="/" className="brand">{brand}</Link>
    <div className="header-search"><SearchBox items={searchItems}/></div>
    <div className="header-icons">
+    {home&&<Link href="/contact" className="studio-location-pill"><MapPin size={20}/><span>Visit our studio<strong>Malur, Karnataka</strong></span></Link>}
     <LanguageSelector/>
     <Link href="/account" aria-label="Account"><User size={20}/></Link>
     <Link href="/wishlist" className="wishlist-link" aria-label="Wishlist"><Heart size={20}/></Link>
@@ -55,14 +56,14 @@ export function Shell({entries,demo,children}:{entries:Entry[];demo:boolean;chil
  </header>
  {demo&&<div className="demo">Studio preview · Sample imagery and rates</div>}
  <main>{children}</main>
-  <a className="mobile-whatsapp" href={enquiry} target="_blank" rel="noopener noreferrer" aria-label="Chat with NAGA Creative Studio on WhatsApp"><MessageCircle size={20} aria-hidden/>Chat</a>
+  <a className="mobile-whatsapp" href={enquiry} target="_blank" rel="noopener noreferrer" aria-label="Chat with NCK Creative Studio on WhatsApp"><MessageCircle size={20} aria-hidden/>Chat</a>
   <LanguageSelector variant="floating"/>
  <footer id="studio-footer">
   <div className="wrap foot studio-footer">
    <div className="footer-brand"><Link href="/" className="brand">{brand}</Link><p>{studio?.description||'Gifts & Graphic Studio · Malur, Karnataka'}</p><Link href="/admin/login" className="footer-contact">Admin login <ArrowRight size={16} aria-hidden/></Link><div className="footer-language"><span><T k="footer.language">Language</T></span><LanguageSelector variant="inline"/></div></div>
    <div><h2><T k="footer.explore">Explore the studio</T></h2><nav aria-label="Footer navigation">{routes.slice(1).map(route=><Link key={route.path} href={route.path}>{route.key?<T k={route.key}>{route.name}</T>:route.name}</Link>)}{entries.filter(e=>e.kind==='page').map(e=><Link key={e.id} href={'/pages/'+e.slug}>{e.title}</Link>)}</nav></div>
    <div><h2><T k="footer.visit">Visit &amp; contact</T></h2><address><MapPin size={18} aria-hidden/><span>{address}</span></address>{studio?.data.hours&&<p>{studio.data.hours}</p>}<a className="footer-contact" href={'tel:'+phone.replace(/[^+0-9]/g,'')}><Phone size={17} aria-hidden/>{phone}</a><a className="footer-contact" href={enquiry} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden/><T k="footer.chat">Chat on WhatsApp</T></a></div>
-   <div className="footer-location"><h2><T k="footer.map">Find us on the map</T></h2><iframe title="Map of NAGA Creative Studio in Malur" src={studioMapEmbed(address)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/><a className="footer-contact" href={directions} target="_blank" rel="noopener noreferrer">Get directions <ArrowRight size={16} aria-hidden/></a></div>
+   <div className="footer-location"><h2><T k="footer.map">Find us on the map</T></h2><iframe title="Map of NCK Creative Studio in Malur" src={studioMapEmbed(address)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin"/><a className="footer-contact" href={directions} target="_blank" rel="noopener noreferrer">Get directions <ArrowRight size={16} aria-hidden/></a></div>
   </div>
  </footer>
  <nav className="bottom" aria-label="Mobile navigation">{[[House,'Home','/','nav.home'],[Gift,'Shop','/gifts','nav.shop'],[CalendarDays,'Bookings','/bookings','nav.bookings'],[Package,'Orders','/orders','nav.orders'],[User,'Account','/account','nav.account']].map(([Icon,label,path,key])=>{const Glyph=Icon as typeof House;return <Link key={String(path)} href={String(path)}><Glyph size={20}/><T k={String(key)}>{String(label)}</T></Link>})}</nav></>;

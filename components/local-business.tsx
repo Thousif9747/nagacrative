@@ -6,11 +6,12 @@ export function LocalBusiness(){
  const data={
   '@context':'https://schema.org',
   '@type':'LocalBusiness',
-  name:'NAGA Creative Studio',
+  name:'NCK Creative Studio',
   description:'Personalised gifts, photography and films, graphic design and printing, and camera rentals in Malur, Karnataka.',
   url:siteUrl,
   telephone:studioContact.phone,
   image:siteUrl+'/studio/wedding.jpg',
+  logo:siteUrl+'/studio/nck-logo.png',
   address:{'@type':'PostalAddress',streetAddress:'Municipal Office, Nehru Extension',addressLocality:'Malur',addressRegion:'Karnataka',postalCode:'563130',addressCountry:'IN'},
   areaServed:'Malur, Karnataka, India',
   hasMap:studioMaps(studioContact.address),

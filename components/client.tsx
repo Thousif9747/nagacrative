@@ -58,7 +58,7 @@ export function Hero({slides}:{slides:Entry[]}){
   onTouchCancel={()=>{touch.current=null}}
   onTouchEnd={event=>{const end=event.changedTouches[0]?.clientX;if(touch.current!==null&&end!==undefined&&Math.abs(end-touch.current)>40)move(end<touch.current?1:-1);touch.current=null}}>
  <div className="hero-copy" key={'copy-'+slide.id}>
-  <span className="eyebrow">NAGA CREATIVE STUDIO · MALUR</span>
+  <span className="eyebrow">NCK CREATIVE STUDIO · MALUR</span>
   <h1><ContentText fallback={slide.title} translations={slide.data.translations}/>{copy.emphasis&&<><br/><em>{copy.emphasis}</em></>}</h1>
   <p><ContentText fallback={slide.description} translations={slide.data.translations} field="description"/></p>
   <div className="actions">{copy.first&&<a className="button" href={copy.firstLink}>{copy.first} <span aria-hidden>→</span></a>}{copy.second&&<a className="button outline" href={copy.secondLink}>{copy.second}</a>}</div>

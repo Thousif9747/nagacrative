@@ -224,6 +224,28 @@
 
 /* Warm studio storefront and focused personalisation workspace. */
 body{background:#fffdf8}
+.brand img{width:48px;height:48px;max-width:none;flex:0 0 48px;object-fit:cover;border-radius:50%}
+.brand b{letter-spacing:-.03em}
+.brand small{letter-spacing:.12em}
+.footer-brand .brand img{width:64px;height:64px;flex-basis:64px}
+.nck-home-header{position:relative;background:linear-gradient(120deg,#fffaf0,#ffedca);border-color:#e9d4ae}
+.nck-home-header .header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;min-height:0;padding:15px 0 10px}
+.nck-home-header .brand{grid-column:1;grid-row:1;width:max-content}
+.nck-home-header .brand img{width:64px;height:64px;flex-basis:64px}
+.nck-home-header .header-icons{grid-column:2;grid-row:1;display:flex;align-items:center}
+.nck-home-header .header-search{grid-column:1/-1;grid-row:2;width:100%;max-width:none;min-width:0;margin:0}
+.nck-home-header .search-field{min-height:64px;padding:5px 5px 5px 18px;border-radius:17px;background:#fff;box-shadow:0 5px 16px #9a581412}
+.nck-home-header .search-field input{font-size:17px}
+.nck-home-header .search-submit{min-height:52px;padding:9px 25px;border-radius:12px;background:#f4b764;color:#281e16;font-size:15px}
+.nck-home-header .header-nav-row{padding-top:7px}
+.studio-location-pill{display:flex!important;align-items:center;gap:9px;width:auto!important;height:auto!important;min-width:170px;padding:8px 13px;border:1px solid #dba663;border-radius:13px;background:#fff8e8;color:#75400f}
+.studio-location-pill span{display:grid;text-align:left;font-size:11px;line-height:1.25}
+.studio-location-pill strong{font-size:13px;color:#36291b}
+.naga-modern-home .category-rail{margin-top:0;padding:13px 15px 10px;border-color:#e9d4ae;border-radius:0 0 20px 20px;background:linear-gradient(120deg,#fff9ecf8,#ffedcaf8)}
+.naga-modern-home .category-rail .category-chip{flex-basis:100px;min-width:100px}
+.naga-modern-home .category-rail .category-chip-image{width:76px;height:76px;flex-basis:76px}
+.naga-modern-home .category-rail .category-chip-copy strong{font-size:12px}
+@media(max-width:800px){.studio-location-pill{display:none!important}.nck-home-header .header{gap:10px;padding:9px 0 11px}.nck-home-header .brand img{width:50px;height:50px;flex-basis:50px}.nck-home-header .header-search{order:initial}.nck-home-header .search-field{min-height:54px}.nck-home-header .search-field input{font-size:14px}.nck-home-header .search-submit{min-height:42px;padding:7px 15px;font-size:13px}.naga-modern-home .category-rail .category-chip{flex-basis:82px;min-width:82px}.naga-modern-home .category-rail .category-chip-image{width:62px;height:62px;flex-basis:62px}}
 .top{background:#fff0d7}
 .search-field{background:#fff9ee;border-color:#edcf9e}
 .search-field:focus-within{box-shadow:0 0 0 3px #e8a44e40}
@@ -236,7 +258,7 @@ body{background:#fffdf8}
 .product-customizer>summary>span:last-child{background:#ae4e0c}
 .product-customizer[open]{position:fixed;inset:0;z-index:100;overflow:auto;border:0;border-radius:0;background:#fffaf0;padding:0 max(18px,calc((100vw - 1500px)/2));overscroll-behavior:contain}
 .product-customizer[open]>summary{position:sticky;top:0;z-index:3;min-height:72px;background:#fff8e8;border-bottom:1px solid #eac38c;padding:15px 20px}
-.product-customizer[open]>summary:before{content:'NAGA DESIGN STUDIO';font-size:13px;font-weight:800;letter-spacing:.12em;color:#a45114}
+.product-customizer[open]>summary:before{content:'NCK DESIGN STUDIO';font-size:13px;font-weight:800;letter-spacing:.12em;color:#a45114}
 .product-customizer[open]>summary>span:last-child{transform:none;background:#fff;border:1px solid #b95713;color:#91420f}
 .product-customizer[open]>summary>span:last-child:before{content:'×'}
 .product-customizer[open]>summary>span:last-child{font-size:0}

@@ -14,7 +14,7 @@ export function studioMapEmbed(address:string){
 export function followUpMessage(kind:string,id:string,title:string,demo=false,summary?:string){
  const descriptions:Record<string,string>={photo:'photography',design:'design',equipment:'rental',support:'studio'};
  return [
-  'Hello NAGA Creative Studio, I would like to follow up on '+(kind==='order'?'an order':'a '+(descriptions[kind]||'studio')+' request')+'.',
+  'Hello NCK Creative Studio, I would like to follow up on '+(kind==='order'?'an order':'a '+(descriptions[kind]||'studio')+' request')+'.',
   'Reference: '+id,
   title&&'Item or service: '+title,
   summary&&'Details: '+summary,

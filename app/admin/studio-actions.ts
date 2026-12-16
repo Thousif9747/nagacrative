@@ -14,7 +14,7 @@ export async function ownerLogin(_previous:{error:string}|null,form:FormData){
  if(!allowed.length)return {error:'This email is not approved for studio administration.'};
  const password=String(form.get('password')||'');
  if(password.length<12)return {error:'Use a password with at least 12 characters.'};
- const result=mode==='register'?await studioAuth().signUp.email({email,password,name:'NAGA Studio Owner'}):await studioAuth().signIn.email({email,password});
+ const result=mode==='register'?await studioAuth().signUp.email({email,password,name:'NCK Studio Owner'}):await studioAuth().signIn.email({email,password});
  if(result.error)return {error:result.error.message||'Unable to sign in. Verify your email if a code was sent.'};
  if(mode==='register')redirect('/admin/login?verify=1');
  redirect('/admin');

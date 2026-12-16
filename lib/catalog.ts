@@ -9,7 +9,7 @@ export const divisions=[
  ['rentals','Camera Rentals','Cameras, lenses, lights, gimbals and accessories','drone'],
 ];
 const sample=[
- item('settings','studio','NAGA Creative Studio','Your one-stop shop for customised gifts, photography and design.','',null,{location:'Malur, Karnataka'}),
+ item('settings','studio','NCK Creative Studio','Your one-stop shop for customised gifts, photography and design.','',null,{location:'Malur, Karnataka'}),
  item('hero','wedding','Every Moment Deserves Something','From timeless photography to personalised gifts and creative designs, we bring your special moments to life.','hero',null,{emphasis:'Extraordinary.',alt:'Indian wedding couple',first:'Explore Our Services',firstLink:'#services',second:'Shop Personalised Gifts',secondLink:'/gifts'}),
  item('hero','gifting','Make It Personal','Turn a favourite photo and a few words into a keepsake.','mug',null,{emphasis:'Make It Yours.',first:'Explore Gifts',firstLink:'/gifts'}),
  item('hero','celebrations','Celebrate Their Big Day','Bring photography, birthday décor and a printed album together.','birthday',null,{emphasis:'Celebrate Beautifully.',first:'Compare Packages',firstLink:'/packages'}),
@@ -52,7 +52,7 @@ const sample=[
  item('faq','photo-quality','How do I choose a photo?','Use a sharp, well-lit original with room around faces.'),
  item('faq','pickup','Can I collect a gift at the studio?','The demo checkout shows how to choose studio pickup.'),
  item('testimonial','review-preview','Customer review layout','Approved reviews would appear here with the reviewer’s permission.'),
- item('page','about','About NAGA Creative Studio','A creative studio in Malur bringing photography, customised gifting, design, printing and gear rentals together.','wedding'),
+ item('page','about','About NCK Creative Studio','A creative studio in Malur bringing photography, customised gifting, design, printing and gear rentals together.','wedding'),
  item('page','privacy','Privacy policy preview','This preview keeps sample interactions in your browser. Avoid entering real contact details or customer photographs.'),
  item('page','delivery','Delivery and pickup preview','Studio pickup and delivery options appear during checkout. Final service areas and fees are subject to studio confirmation.'),
  item('page','rental-terms','Rental terms preview','Studio approval, pickup arrangements and deposit handling are shown as a demonstration.'),

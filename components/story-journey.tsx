@@ -9,7 +9,7 @@ import {T} from './t';
 export function StoryJourney(){
  return <section className="story-journey" aria-labelledby="story-journey-heading">
   <div className="story-journey-copy">
-   <span className="eyebrow">THE NAGA GIFT JOURNEY</span>
+   <span className="eyebrow">THE NCK GIFT JOURNEY</span>
    <h2 id="story-journey-heading"><T k="home.storyHeading">From your memories to your doorstep</T></h2>
    <p><T k="home.storyText">Choose a gift, make it personal and let us create something special for you.</T></p>
    <Link className="button" href="/gifts"><T k="common.createYourGift">Create Your Gift</T> <ArrowRight size={16} aria-hidden/></Link>
@@ -40,7 +40,7 @@ export function StoryJourney(){
      <rect x="80" y="178" width="46" height="46" rx="6" fill="url(#story-window)"/>
      <rect x="140" y="188" width="52" height="80" rx="6" fill="#7c3aed" opacity=".85"/>
      <rect x="120" y="122" width="78" height="20" rx="7" fill="#f5b82e"/>
-     <text x="159" y="137" textAnchor="middle" fontSize="12" fontWeight="700" fill="#171717">NAGA</text>
+     <text x="159" y="137" textAnchor="middle" fontSize="12" fontWeight="700" fill="#171717">NCK</text>
      <rect x="72" y="268" width="126" height="8" rx="4" fill="#e5e7eb"/>
     </g>
     <g className="journey-gift">
