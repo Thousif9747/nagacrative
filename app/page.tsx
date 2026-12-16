@@ -9,7 +9,9 @@ import {DemoHighlights} from '../components/demo';
 import {GiftFinder,ServicePlanner} from '../components/studio-tools';
 import {StudioCarousel} from '../components/studio-carousel';
 import {CategoryRail} from '../components/category-rail';
+import {HomeOffers} from '../components/home-offers';
 import {StoryJourney} from '../components/story-journey';
+import {StudioLookbook} from '../components/studio-lookbook';
 import type {Entry} from '../lib/catalog';
 import {studioContact,whatsappLink} from '../lib/contact';
 import {OptimizedImage} from '../components/optimized-image';
@@ -108,9 +110,19 @@ export default async function Home(){
  {sections.map(section=>{const type=String(section.data.type);const selected=Array.isArray(section.data.entries)?section.data.entries:[];const items=entries.filter(e=>e.kind===type&&(!selected.length||selected.includes(e.slug)));return <section id={type==='division'?'services':section.slug} key={section.id} className={'home-section section-'+type}>{type!=='division'&&<Heading title={section.title} description={section.description} href={section.data.href||paths[type]} label={section.data.linkLabel||(type==='package'?'View All Packages':type==='portfolio'?'View Full Gallery':undefined)}/>} {section.image&&<img className="section-image" src={section.image} alt={section.data.alt||''} loading="lazy"/>}{['page','faq','testimonial'].includes(type)?<div className="records">{items.map(item=><article className="panel" key={item.id}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>:<Cards type={type} entries={items} scrollLabel={["product","equipment","design","portfolio"].includes(type)?section.title:undefined} grid={type==='product'}/>} {demo&&<DemoHighlights type={type}/>}</section>})}
  {!sections.length&&!localGifts.length&&<section className="empty"><h1>NCK Creative Studio</h1><p>The studio is preparing its catalogue.</p></section>}
  {localGifts.length>0&&<>
-  <section className="editorial-hero image-only-hero" aria-label="Studio advertisements"><HeroServices slides={slides.length?slides.map(slide=>({title:slide.title,caption:slide.data.caption||slide.description,image:slide.image,href:slide.data.href||slide.data.firstLink||'/gifts'})):undefined}/></section><div className="trust-strip"><span>✓ Made personal in Malur</span><span>✓ Proof approved before printing</span><span>✓ Ask us about studio pickup</span><span>✓ Gifts, photography &amp; design</span></div><div className="studio-ribbon"><span>Made for gifting</span><span>Designed around you</span><span>Captured with care</span><span>Meet your local creative studio ↗</span></div>
+  <section className="editorial-hero image-only-hero" aria-label="Studio advertisements"><HeroServices slides={slides.length?slides.map(slide=>({title:slide.title,caption:slide.data.caption||slide.description,image:slide.image,href:slide.data.href||slide.data.firstLink||'/gifts'})):undefined}/></section>
+  <HomeOffers offers={[
+    {title:'Personalised favourites',caption:'Gifts made with your favourite memories',image:'/studio/cushion.jpg',href:'/gifts',action:'Shop gifts'},
+    {title:'Gifts from ₹99',caption:'Small surprises, big smiles',image:'/studio/keyring.jpg',href:'/gifts',action:'Find a gift'},
+    {title:'Photo keepsakes',caption:'Keep the moments that matter close',image:'/studio/led-table-frame.jpg',href:'/gifts',action:'Explore frames'},
+    {title:'Creative design',caption:'Invitations, branding and more',image:'/studio/invitation.jpg',href:'/design',action:'See designs'},
+    {title:'Capture the day',caption:'Photography for every celebration',image:'/studio/wedding.jpg',href:'/photography',action:'View services'},
+    {title:'Camera rentals',caption:'The right gear for your next shoot',image:'/studio/camera.jpg',href:'/rentals',action:'Explore gear'},
+   ]}/>
+  <div className="trust-strip"><span>✓ Made personal in Malur</span><span>✓ Proof approved before printing</span><span>✓ Ask us about studio pickup</span><span>✓ Gifts, photography &amp; design</span></div><div className="studio-ribbon"><span>Made for gifting</span><span>Designed around you</span><span>Captured with care</span><span>Meet your local creative studio ↗</span></div>
   {adPlacement('top')}
   <section id="quick-shop" className="home-section quick-shop"><Heading title="Quick Shop" description="Personalised keepsakes from across the studio, ready to make yours." href="/gifts" label="Browse all products"/><Cards type="product" entries={quickShop} grid/></section>
+  <StudioCarousel slides={carouselSlides}/>
   <GiftFinder products={collections.map(({category,products})=>({title:products[0].title,slug:products[0].slug,image:products[0].image,price:products[0].price||0,category}))}/><ServicePlanner phone={phone}/>
   <section id="services" className="home-section studio-services">
    <Heading title="Explore the studio"/>
@@ -122,8 +134,8 @@ export default async function Home(){
   </section>
   <section className="home-section studio-gift-categories"><Heading title="Find a gift that feels like them" href="/gifts" label="Shop all gifts"/><nav className="studio-category-grid" aria-label="Gift categories">{collections.slice(0,8).map(({category,products})=><Link className="studio-category" key={category} href={'/gifts?category='+encodeURIComponent(category)}><img src={products[0].image} alt="" width={120} height={84} loading="lazy" decoding="async"/><span>{category}</span></Link>)}</nav></section>
   {adPlacement('middle')}
-  <StudioCarousel slides={carouselSlides}/>
   <StoryJourney/>
+  <StudioLookbook/>
   <section className="home-section"><Heading title="Photography Inspiration" description="Explore styles for weddings, celebrations and family portraits." href="/portfolio" label="View gallery"/><Cards type="portfolio" entries={entries.filter(e=>e.kind==='portfolio')} scrollLabel="Photography inspiration"/></section>
   <section id="service-specialties" className="home-section studio-specialties">
    <Heading title="What we do at NCK" description="Explore each service and tell us what you have in mind."/>

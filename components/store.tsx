@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {ProductCardActions} from './product-card-actions';
 import {ContentText} from './content-text';
-import {ArrowRight,Camera,Gift,PencilRuler,Aperture,MapPin,Search,User,ShoppingBag,CalendarDays,House,Package,Menu,Cake,Heart,Sparkles,Flower2,Briefcase,Check,Phone,MessageCircle} from 'lucide-react';
+import {ArrowRight,Camera,Gift,PencilRuler,Aperture,MapPin,Search,User,ShoppingBag,CalendarDays,House,Package,Cake,Heart,Sparkles,Flower2,Briefcase,Check,Phone,MessageCircle} from 'lucide-react';
 import {Entry,money} from '../lib/catalog';
 import {studioContact,studioMapEmbed,studioMaps,whatsappLink} from '../lib/contact';
 import {Favorite,ScrollCards} from './client';
@@ -38,7 +38,6 @@ export function Shell({entries,demo,children,home=false}:{entries:Entry[];demo:b
  return <><div className="top"><div className="wrap topline"><span><MapPin size={15}/> {studio?.data.location||'Malur, Karnataka'}</span>{studio?.data.hours&&<span>{studio.data.hours}</span>}<span className="push">{announcementVisible&&(announcementHref?<a href={announcementHref}>{announcement}</a>:announcement)}</span><a href={'tel:'+phone.replace(/[^+0-9]/g,'')}>{phone}</a><a href={enquiry} target='_blank' rel='noopener noreferrer'><T k="header.whatsapp">WhatsApp</T></a></div></div>
  <header className={home?'nck-home-header':undefined}>
   <div className="wrap header">
-   <details className="mobile-menu"><summary aria-label="Menu"><Menu/></summary><nav aria-label="Mobile navigation">{routes.map(route=><Link key={route.path} href={route.path}>{route.key?<T k={route.key}>{route.name}</T>:route.name}</Link>)}</nav></details>
    <Link href="/" className="brand">{brand}</Link>
    <div className="header-search"><SearchBox items={searchItems}/></div>
    <div className="header-icons">
