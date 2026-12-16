@@ -7,7 +7,7 @@ import {Download,FlipHorizontal2,RotateCcw,Undo2,Redo2,AlignLeft,AlignCenter,Ali
 import {ArtworkSurface,MockupArtwork} from './artwork-surface';
 import {draftTextLayers,viewSlots,renderProductPreview,renderFlatArtwork,canvasBlob,printBlob} from '../lib/artwork';
 import {blankSlot,layouts,loadDraft} from '../lib/design-draft';
-import type {Draft,Slot,TextAlign} from '../lib/design-draft';
+import type {Draft,Slot,TextAlign,Layout} from '../lib/design-draft';
 import type {PrintView} from '../lib/personalisation';
 
 const fontOptions=[
@@ -36,6 +36,25 @@ const fontOf=(draft:Draft)=>draft.fontFamily||fontOptions[0].value;
 const sizeOf=(draft:Draft)=>draft.fontSize||36;
 const colorOf=(draft:Draft)=>draft.textColor||'#171717';
 const alignOf=(draft:Draft):TextAlign=>draft.textAlign||'center';
+const fallbackMockups:Record<Layout,{image:string;area:PrintView['area']}>= {
+ frame:{image:'/studio/frame.jpg',area:{x:30,y:20,width:42,height:67,shape:'rectangle',rotation:0}},
+ collage:{image:'/studio/mdf-photo-collage.jpg',area:{x:10,y:39,width:83,height:36,shape:'rectangle',rotation:0}},
+ round:{image:'/studio/product-views/round-mirror-front.jpg',area:{x:19,y:13,width:64,height:64,shape:'ellipse',rotation:0}},
+ mug:{image:'/studio/ceramic-photo-mug.jpg',area:{x:24,y:30,width:46,height:55,shape:'rounded',rotation:0}},
+ text:{image:'/studio/name-board.jpg',area:{x:22,y:35,width:58,height:28,shape:'rounded',rotation:0}},
+ tee:{image:'/studio/tee.jpg',area:{x:37,y:39,width:30,height:32,shape:'rounded',rotation:0}},
+ cushion:{image:'/studio/cushion.jpg',area:{x:23,y:24,width:54,height:54,shape:'rounded',rotation:0}},
+ phone:{image:'/studio/phone-case.jpg',area:{x:34,y:28,width:34,height:56,shape:'rounded',rotation:0}},
+ keyring:{image:'/studio/keyring.jpg',area:{x:38,y:52,width:27,height:27,shape:'ellipse',rotation:0}},
+ acrylic:{image:'/studio/frame.jpg',area:{x:30,y:20,width:42,height:67,shape:'rectangle',rotation:0}},
+ bottle:{image:'/studio/personalised-bottle.jpg',area:{x:39,y:35,width:25,height:45,shape:'rounded',rotation:0}},
+ canvas:{image:'/studio/canvas.jpg',area:{x:14,y:8,width:71,height:75,shape:'rectangle',rotation:0}},
+};
+function fallbackView(draft:Draft,image:string):PrintView|undefined{
+ if(!image)return undefined;
+ const fallback=fallbackMockups[draft.layout],format=layouts[draft.layout];
+ return {id:'preview',label:'Preview',variant:'',mockup:fallback.image,overlay:'',mask:'',area:fallback.area,printWidth:format.printWidth,printHeight:format.printWidth/format.ratio,dpi:format.dpi};
+}
 
 function Photo({slot}:{slot:Slot}){
  const [url,setUrl]=useState('');
@@ -78,7 +97,7 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
  const slot=draft.slots[active];
  const format=layouts[draft.layout];
  const config=draft.personalisation;
- const productView=config?.views.find(v=>v.id===draft.activeView)||config?.views[0]||(image?{id:'preview',label:'Preview',variant:'',mockup:image,overlay:'',mask:'',area:{x:29,y:30,width:42,height:38,shape:'rounded' as const,rotation:0},printWidth:6,printHeight:4,dpi:300}:undefined);
+ const productView=config?.views.find(v=>v.id===draft.activeView)||config?.views[0]||fallbackView(draft,image);
  const textLayers=draftTextLayers(draft);
  const selectedText=textLayers[activeText];
  const textStyle=selectedText?{...draft,fontFamily:selectedText.fontFamily,fontSize:selectedText.fontSize,textColor:selectedText.color,textAlign:selectedText.align,textRotation:selectedText.rotation,textX:selectedText.x,textY:selectedText.y}:draft;
@@ -157,7 +176,7 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
     <ArtworkText draft={draft}/>
     {!draft.slots.length&&!draft.message&&<p>Enter your engraving text below.</p>}
    </div>}
-   <figcaption>{view==='product'?(config?'Approximate product preview. Final proof is confirmed by the studio.':'Concept artwork only · no product print area configured'):'Dashed line marks the suggested safe area. Final placement is confirmed in your proof.'}</figcaption>
+   <figcaption>{view==='product'?'Approximate product preview. The studio confirms the final print proof.':'Dashed line marks the suggested safe area. Final placement is confirmed in your proof.'}</figcaption>
   </figure>
 
   {config&&<div className="actions" aria-label="Photo slots">{viewSlots(draft,productView?.id).map(({index})=><button key={index} type="button" className="button outline compact" aria-pressed={active===index} onClick={()=>setActive(index)}>Photo {index+1}</button>)}</div>}
@@ -181,6 +200,8 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
      <label><T k="editor.rotation">Rotation</T><input type="range" min={-180} max={180} step={1} value={slot.rotation} onChange={e=>update({rotation:+e.target.value})}/></label>
     </div>
     <div className="actions editor-photo-actions">
+     <button className="button outline compact" type="button" onClick={()=>update({zoom:1,x:0,y:0})}>Fit photo</button>
+     <button className="button outline compact" type="button" onClick={()=>update({zoom:1.4,x:0,y:0})}>Fill print area</button>
      <button className="button outline compact" type="button" onClick={()=>update({rotation:(slot.rotation+90)%360})}><T k="editor.rotate">Rotate 90°</T></button>
      <button className="button outline compact" type="button" aria-pressed={Boolean(slot.flip)} onClick={()=>update({flip:!slot.flip})}><FlipHorizontal2 size={14} aria-hidden/> Flip</button>
      <button className="button outline compact" type="button" onClick={()=>update({x:0,y:0})}><T k="editor.centre">Centre</T></button>

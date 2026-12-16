@@ -221,3 +221,44 @@
 .personalise-editor{gap:16px;padding:18px;border:1px solid #dbe9e7;border-radius:22px;background:linear-gradient(145deg,#fff 65%,#f5fbfa);box-shadow:0 12px 38px #173c3510}.personalise-editor .design-preview{border-radius:18px;overflow:hidden;background:#fbf8f2}.personalise-editor .editor-toolbar{padding-bottom:8px;border-bottom:1px solid var(--line)}.personalise-editor .editor-templates{padding:5px 0 10px;scrollbar-width:thin}.personalise-editor .template-chip{min-height:38px;padding:8px 14px;font-size:13px}.personalise-editor .editor-upload{min-height:64px;border-width:2px;border-radius:16px;background:#eef8f7;font-size:15px}.personalise-editor .editor-upload:hover,.personalise-editor .editor-upload:focus-within{background:#e1f3f0;border-color:var(--teal)}.editor-tool-panel{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 14px}.editor-tool-panel summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 2px;font-weight:700;color:var(--ink)}.editor-tool-panel summary::-webkit-details-marker{display:none}.editor-tool-panel summary:after{content:'⌄';font-size:18px;color:var(--teal)}.editor-tool-panel[open] summary:after{transform:rotate(180deg)}.editor-tool-panel summary span{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}.editor-tool-panel .design-adjust,.editor-tool-panel .editor-text-grid{padding:6px 0 16px;gap:16px}.editor-photo-actions{padding:0 0 16px}.editor-photo-actions .button{min-height:40px}.personalise-editor input[type=range]{accent-color:#007d83;width:100%}.personalise-editor .editor-downloads .button{min-height:44px}.personalise-editor .editor-text{border-top:0;padding-top:0}.personalise-editor .editor-text textarea{border-radius:12px}.personalise-editor figcaption{font-size:12px;color:var(--muted)}
 @media(max-width:650px){.personalise-editor{padding:12px;border-radius:16px;gap:12px}.personalise-editor .editor-toolbar{gap:8px}.editor-tool-panel summary span{display:none}.editor-photo-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.editor-photo-actions .button{width:100%;white-space:normal}.personalise-editor .editor-downloads{display:grid;grid-template-columns:1fr 1fr}.personalise-editor .editor-downloads .button{white-space:normal;font-size:12px;padding:8px}.personalise-editor .editor-history .button{flex:0 0 auto}}
 .product-card-actions{display:grid;gap:5px}.product-card-actions .quick-view-button{border:0;background:none;min-height:36px;color:var(--deep);font-size:12px}.product-quick-view{border:1px solid var(--line);border-radius:20px;padding:30px;max-width:min(90vw,820px);color:var(--ink);background:white}.product-quick-view::backdrop{background:#24343d60}.quick-view-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.quick-view-grid>img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--ivory);border-radius:12px}.quick-view-close{position:absolute;right:10px;top:10px}.product-quick-view h2{font-size:28px}.product-card-actions dialog .button{width:auto}@media(max-width:650px){.quick-view-grid{grid-template-columns:1fr;gap:14px}.product-quick-view{padding:28px 16px 16px;max-height:85dvh;overflow:auto}.product-quick-view h2{font-size:24px}.quick-view-grid>img{max-height:240px}}
+
+/* Warm studio storefront and focused personalisation workspace. */
+body{background:#fffdf8}
+.top{background:#fff0d7}
+.search-field{background:#fff9ee;border-color:#edcf9e}
+.search-field:focus-within{box-shadow:0 0 0 3px #e8a44e40}
+.search-submit{background:#b95713}
+.naga-modern-home .category-rail{background:linear-gradient(125deg,#fff9ecf5,#fff0d9f5);border-color:#eed7b4}
+.naga-modern-home .category-rail .category-chip-image{box-shadow:0 0 0 2px #e9b468,0 5px 15px #9a58142a}
+.naga-modern-home .category-rail .category-chip:hover .category-chip-image,.naga-modern-home .category-rail .category-chip:focus-visible .category-chip-image{box-shadow:0 0 0 3px #c76419,0 8px 18px #9a581438}
+.product-customizer{border-color:#eac38c;background:#fff7e8}
+.product-customizer>summary{color:#81400e}
+.product-customizer>summary>span:last-child{background:#ae4e0c}
+.product-customizer[open]{position:fixed;inset:0;z-index:100;overflow:auto;border:0;border-radius:0;background:#fffaf0;padding:0 max(18px,calc((100vw - 1500px)/2));overscroll-behavior:contain}
+.product-customizer[open]>summary{position:sticky;top:0;z-index:3;min-height:72px;background:#fff8e8;border-bottom:1px solid #eac38c;padding:15px 20px}
+.product-customizer[open]>summary:before{content:'NAGA DESIGN STUDIO';font-size:13px;font-weight:800;letter-spacing:.12em;color:#a45114}
+.product-customizer[open]>summary>span:last-child{transform:none;background:#fff;border:1px solid #b95713;color:#91420f}
+.product-customizer[open]>summary>span:last-child:before{content:'×'}
+.product-customizer[open]>summary>span:last-child{font-size:0}
+.product-customizer[open]>summary>span:last-child:before{font-size:25px;line-height:1}
+.product-customizer[open]>.personalise-editor{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(330px,.7fr);align-items:start;gap:16px 22px;margin:18px 0 28px;padding:18px;background:#fff;border-color:#eed7b4;box-shadow:0 18px 48px #9a58141a}
+.product-customizer[open] .editor-toolbar{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.product-customizer[open] .design-preview{grid-column:1;grid-row:2/span 12;position:sticky;top:90px;max-height:calc(100dvh - 125px);overflow:auto;background:#fffaf0;border-color:#eed7b4}
+.product-customizer[open]>.personalise-editor>:not(.editor-toolbar):not(.design-preview){grid-column:2;min-width:0}
+.product-customizer[open] .editor-upload{background:#fff3df;border-color:#db9c56}
+.product-customizer[open] .editor-upload:hover{background:#ffebca}
+.product-customizer[open] input[type=range]{accent-color:#b95713}
+.product-customizer[open] .template-chip.active{background:#fff0d7;border-color:#b95713;color:#7e390e}
+.mockup-print .artwork-surface{width:100%;height:100%;aspect-ratio:auto!important}
+.fallback-mockup:not(.has-customer-photo):not(.mockup-layout-text) .mockup-print{display:none}
+.fallback-mockup.has-customer-photo .mockup-print{background:#fffaf0}
+.fallback-mockup.has-customer-photo.mockup-layout-mug .mockup-print,.fallback-mockup.has-customer-photo.mockup-layout-bottle .mockup-print{background:#ead8b7}
+.fallback-mockup.has-customer-photo.mockup-layout-tee .mockup-print{background:#142c2d}
+.fallback-mockup.has-customer-photo.mockup-layout-cushion .mockup-print{background:#b71920}
+.fallback-mockup.has-customer-photo.mockup-layout-keyring .mockup-print{background:#e7c99d}
+.fallback-mockup.has-customer-photo.mockup-layout-phone .mockup-print{background:#e8d6bb}
+.fallback-mockup.has-customer-photo.mockup-layout-canvas .mockup-print{background:#eee2cd}
+.fallback-mockup.has-customer-photo.mockup-layout-collage .mockup-print{background:#5f3a25}
+.fallback-mockup.mockup-layout-collage .artwork-photos{gap:3%}
+.fallback-mockup.mockup-layout-text .mockup-print{background:transparent}
+@media(max-width:800px){.product-customizer[open]{padding:0 10px}.product-customizer[open]>summary{gap:10px;padding:12px}.product-customizer[open]>summary:before{display:none}.product-customizer[open]>.personalise-editor{display:flex;flex-direction:column;padding:12px;margin:10px 0 22px}.product-customizer[open] .design-preview{position:static;max-height:none;width:100%}.product-customizer[open]>.personalise-editor>*{width:100%}}
