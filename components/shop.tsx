@@ -59,7 +59,7 @@ export function Personalise({id,slug,name,image,price,customisable,required,demo
  }
  return <form className="fields" onSubmit={event=>{event.preventDefault();add()}}>
  {variants&&variants.length>0&&<label>Format<select value={draft.variant} disabled={busy||!stored} onChange={event=>setDraft({...draft,variant:event.target.value})}>{variants.map(variant=><option key={variant}>{variant}</option>)}</select></label>}
- {enabled&&<DesignEditor draft={draft} change={setDraft} image={image}/>}
+ {enabled&&<details className="product-customizer" open={Boolean(edit||design||cloud)||undefined}><summary><span><strong>Personalise your product</strong><small>{config?.maxPhotos||layouts[chosen].slots} photo{(config?.maxPhotos||layouts[chosen].slots)===1?'':'s'} · Live product preview</small></span><span aria-hidden="true">↗</span></summary><DesignEditor draft={draft} change={setDraft} image={image}/></details>}
  {enabled&&config&&<p>Base price {rupees(price)} + personalisation {rupees(config.charge)} = {rupees(unitPrice)} per item</p>}
  {instructions&&<p className="notice">{instructions}</p>}
  <label><T k="product.quantity">Quantity</T><input type="number" min={1} max={50} value={quantity} onChange={event=>setQuantity(+event.target.value)} required/></label>
