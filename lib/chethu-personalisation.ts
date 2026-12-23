@@ -4,7 +4,7 @@ import type {Layout} from './design-draft';
 
 type PrintSpec={printWidth:number;printHeight:number;area:PrintView['area'];maxPhotos:number};
 const specs:Record<Layout,PrintSpec>={
- mug:{printWidth:8,printHeight:3.8,area:{x:18,y:22,width:64,height:56,shape:'rectangle',rotation:0},maxPhotos:1},
+ mug:{printWidth:8,printHeight:3.8,area:{x:10,y:12,width:60,height:76,shape:'rounded',rotation:0},maxPhotos:1},
  frame:{printWidth:8,printHeight:6,area:{x:18,y:18,width:64,height:64,shape:'rectangle',rotation:0},maxPhotos:1},
  collage:{printWidth:8,printHeight:8,area:{x:12,y:12,width:76,height:76,shape:'rectangle',rotation:0},maxPhotos:3},
  round:{printWidth:5,printHeight:5,area:{x:18,y:18,width:64,height:64,shape:'ellipse',rotation:0},maxPhotos:1},

@@ -469,3 +469,7 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .product-customizer[open]>summary strong,.product-customizer[open]>summary small{color:#fff}
 .product-customizer[open]>summary::before{color:#fff;background:#ffffff26}
 .product-customizer[open]>summary>span:last-child{background:#fff;color:#0d1e38;border-color:#fff}
+
+/* Cylindrical wrap shading so the customer photo sits on the mug body like Chethu */
+.mockup-layout-mug .mockup-print{border-radius:7% / 9%!important;box-shadow:inset -22px 0 26px #0006,inset 22px 0 26px #0006,inset 0 12px 18px #0003,inset 0 -10px 16px #0004}
+.mockup-layout-mug .mockup-print:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0005 0%,transparent 18%,#fff2 42%,transparent 68%,#0006 100%)}

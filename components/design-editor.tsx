@@ -200,8 +200,8 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
      <label><T k="editor.rotation">Rotation</T><input type="range" min={-180} max={180} step={1} value={slot.rotation} onChange={e=>update({rotation:+e.target.value})}/></label>
     </div>
     <div className="actions editor-photo-actions">
-     <button className="button outline compact" type="button" onClick={()=>update({zoom:1,x:0,y:0})}>Fit photo</button>
-     <button className="button outline compact" type="button" onClick={()=>update({zoom:1.4,x:0,y:0})}>Fill print area</button>
+     <button className="button outline compact" type="button" onClick={()=>update({zoom:1,x:0,y:0,rotation:0,flip:false})}>Fit photo</button>
+     <button className="button outline compact" type="button" onClick={()=>update({zoom:1,x:0,y:0,rotation:0,flip:false})}>{draft.layout==='mug'?'Cover whole mug':'Fill print area'}</button>
      <button className="button outline compact" type="button" onClick={()=>update({rotation:(slot.rotation+90)%360})}><T k="editor.rotate">Rotate 90°</T></button>
      <button className="button outline compact" type="button" aria-pressed={Boolean(slot.flip)} onClick={()=>update({flip:!slot.flip})}><FlipHorizontal2 size={14} aria-hidden/> Flip</button>
      <button className="button outline compact" type="button" onClick={()=>update({x:0,y:0})}><T k="editor.centre">Centre</T></button>
