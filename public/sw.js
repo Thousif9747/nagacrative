@@ -9,7 +9,7 @@ self.addEventListener('fetch',event=>{
  if(!(/^\/(_next\/static\/|studio\/|icon-)/.test(url.pathname)))return;
  // Network-first with offline fallback so redeploys never serve stale JS chunks.
  event.respondWith(fetch(event.request).then(response=>{
-  if(response.ok)caches.open(CACHE).then(cache=>cache.put(event.request,response.clone()));
+  if(response.ok){const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));}
   return response;
  }).catch(()=>caches.open(CACHE).then(cache=>cache.match(event.request))));
 });
