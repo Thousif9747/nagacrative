@@ -4,7 +4,8 @@ import type {Entry} from './catalog';
 import {readdir,readFile} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {layoutForCategory} from './design-draft';
+import {isLayout,layoutForCategory} from './design-draft';
+import {defaultPersonalisation} from './chethu-personalisation';
 
 export type ChethuProduct={slug:string;name:string;price:number;originalPrice?:number;image:string;category?:string;categories?:string[];description?:string;layout?:unknown};
 
@@ -42,11 +43,13 @@ function chethuEntry(item:ChethuProduct,file:string,index:number):Entry|null{
  }
  const prefix=fileSlug==='chethu-mugs'?'nck-mug':('nck-'+folder.replace(/[^a-z0-9]+/gi,'-').toLowerCase());
  const id=prefix+'-'+slug;
+ const layout=item.layout||(category==='Mugs'?'mug':layoutForCategory(category));
+ const chosen=isLayout(layout)?layout:'frame';
  return {id,slug:id,kind:'product',title:item.name,
   description:item.description||'Personalise this gift with your photo and message.',image,price:item.price,position:index,published:true,
   data:{reference:true,category,categories,sku:'NCK-'+(fileSlug==='chethu-mugs'?'MUG':folder.replace(/[^a-z0-9]+/gi,'').toUpperCase())+'-'+String(index+1).padStart(3,'0'),
-   gallery:image?[image]:[],alt:item.name,approvedPhotos:image?.startsWith('/'),customisable:true,photoRequired:true,
-   layout:item.layout||(category==='Mugs'?'mug':layoutForCategory(category)),
+   gallery:image?[image]:[],alt:item.name,approvedPhotos:image?.startsWith('/'),customisable:true,photoRequired:chosen!=='text',
+   layout:chosen,personalisation:defaultPersonalisation(image,chosen),
    originalPrice:item.originalPrice,priceExact:true,sourceUrl:item.image?.startsWith('http')?item.image:undefined}};
 }
 async function loadChethuEntries():Promise<Entry[]>{
