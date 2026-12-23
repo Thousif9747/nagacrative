@@ -1,6 +1,6 @@
 # AWS PostgreSQL admin — prepared setup (not executed)
 
-This admin uses **this project's own `studio_*` schema** (`db/001_studio.sql`, `db/002_customer_designs.sql`) and **fail-closed OIDC authentication**. It does not use Neon Auth, the Neon serverless driver, or the unrelated Django/RJ Agri Mart API.
+This admin uses **this project's own `studio_*` schema** (`db/001_studio.sql`, `db/002_customer_designs.sql`) and either **OIDC** or **scrypt password owner authentication**. It does not use Neon Auth, the Neon serverless driver, or the unrelated Django/RJ Agri Mart API.
 
 ## Required environment (not set here)
 
@@ -14,8 +14,18 @@ STUDIO_SESSION_SECRET=<32+ random characters>
 ```
 
 - `PG_CONNECTION_STRING` enables the `pg` pool in `lib/neon.ts` for `studioSql()`; the admin explicitly requires this (or `PG_LOCAL_SOCKET=true`) and never falls back to `DATABASE_URL`/Neon.
-- `STUDIO_SESSION_SECRET` signs the HttpOnly admin session cookie (HMAC-SHA256). It is separate from Neon secrets.
+- `STUDIO_SESSION_SECRET` signs the OIDC HttpOnly admin session cookie (HMAC-SHA256). It is separate from Neon secrets.
 - The OIDC provider must return an RS256/ES256 signed ID token with `email_verified: true` and a verified `email`.
+
+**Password option (same local owner on AWS):** instead of (or alongside) OIDC, set:
+```
+NAGA_ADMIN_PREVIEW=false
+STUDIO_LOCAL_ADMIN_EMAIL=nagacreatingking123@gmail.com
+STUDIO_LOCAL_ADMIN_PASSWORD_HASH=<saltHex>:<scryptHashHex>
+STUDIO_LOCAL_ADMIN_SECRET=<32+ random chars>
+```
+The hash is portable from local `.env.local` — no new password is created. On AWS it authenticates against AWS PostgreSQL (`studio_owners`), not PGlite. The login enforces same-origin `Origin`, rate limiting, timing-safe scrypt comparison, HttpOnly Secure (HTTPS) session cookie, and CSRF-protected POST logout. OIDC is the stronger option for production; use password mode only when you intentionally accept password-based admin sign-in.
+
 - Only emails already present in `studio_owners(email)` are authorized. No credentials are created by this project.
 
 ## Provisioning steps (prepared only — do not run without approval)

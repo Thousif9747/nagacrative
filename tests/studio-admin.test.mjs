@@ -104,6 +104,20 @@ test('discovery rejects non-HTTPS endpoints',async()=>{
  }finally{await new Promise(r=>server.close(r))}
 });
 
+test('owner password auth is portable to AWS Postgres, scrypt-verified and fails closed without config',async()=>{
+ const localAuth=require('../lib/local-admin-auth.ts');
+ const {scryptSync,randomBytes}=require('node:crypto');
+ const salt=randomBytes(16),stored=salt.toString('hex')+':'+scryptSync('naga@123456789',salt,64).toString('hex');
+ const values={...validEnv,STUDIO_LOCAL_ADMIN_EMAIL:'nagacreatingking123@gmail.com',STUDIO_LOCAL_ADMIN_PASSWORD_HASH:stored,STUDIO_LOCAL_ADMIN_SECRET:'s'.repeat(48)};
+ withEnv({...values,PG_CONNECTION_STRING:''},()=>assert.equal(localAuth.localAdminConfig(),null,'must fail closed without AWS/local DB'));
+ withEnv(values,()=>{
+  const config=localAuth.localAdminConfig();
+  assert.equal(config.email,'nagacreatingking123@gmail.com');
+  assert.equal(localAuth.verifyLocalPassword('naga@123456789',stored),true);
+  assert.equal(localAuth.verifyLocalPassword('wrong',stored),false);
+ });
+});
+
 test('studio_* data adapter uses only project schema tables and fails closed without Postgres',async()=>{
  withEnv({},()=>assert.equal(require('../lib/studio-data.ts').studioDataConfigured(),false));
  await assert.rejects(()=>require('../lib/studio-data.ts').requireStudioSql(),/not configured/);
