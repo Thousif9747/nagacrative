@@ -16,7 +16,16 @@ export async function requireStudioSql():Promise<StudioSql>{
 }
 
 export function createStudioData(getSql:()=>Promise<StudioSql>){
- const sql=async(strings:TemplateStringsArray,...values:unknown[])=>(await getSql())(strings,...values);
+ const sql=async(strings:TemplateStringsArray,...values:unknown[])=>{
+  const run=()=>getSql().then(fn=>fn(strings,...values));
+  try{return await run()}
+  catch(error){
+   const message=error instanceof Error?error.message:String(error);
+   if(!/ECONNRESET|ETIMEDOUT|ECONNREFUSED|Connection terminated|timeout expired|connection is closed/i.test(message))throw error;
+   await new Promise(resolve=>setTimeout(resolve,250));
+   return run();
+  }
+ };
  return {
   async ownerByEmail(email:string):Promise<StudioOwner|null>{
    const rows=await sql`select email from studio_owners where lower(email)=lower(${email})`;
