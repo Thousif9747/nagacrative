@@ -463,3 +463,9 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .product-customizer[open]>summary>span:last-child{transform:rotate(45deg)}
 .product-customizer[open]>.personalise-editor{margin-top:0}
 @media(max-width:650px){.product-customizer>summary{min-height:60px;padding:10px 12px}.product-customizer>summary::before{width:36px;height:36px;flex-basis:36px}.product-customizer>summary strong{font-size:15px}}
+
+/* Open studio header stays navy with readable white text */
+.product-customizer[open]>summary{background:linear-gradient(105deg,#0d1e38,#163660 65%,#1d4ed8);border-color:#1d4ed8;color:#fff}
+.product-customizer[open]>summary strong,.product-customizer[open]>summary small{color:#fff}
+.product-customizer[open]>summary::before{color:#fff;background:#ffffff26}
+.product-customizer[open]>summary>span:last-child{background:#fff;color:#0d1e38;border-color:#fff}
