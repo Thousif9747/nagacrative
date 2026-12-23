@@ -1,6 +1,6 @@
 import {ContentText} from '../components/content-text';
-import {HeroServices} from '../components/hero-services';
-import {getCatalog} from '../lib/catalog';
+import {DarkHero} from '../components/dark-hero';
+import {entryCategories,getCatalog} from '../lib/catalog';
 import Link from 'next/link';
 import {Aperture,ArrowUpRight,Camera,Gift,PencilRuler} from 'lucide-react';
 import {Hero} from '../components/client';
@@ -74,10 +74,10 @@ export default async function Home(){
  const sections=entries.filter(e=>e.kind==='section');
  const localGifts=unconfigured?entries.filter(entry=>entry.kind==='product'):[];
  const uniqueByTitle=(items:Entry[])=>items.filter((item,index,list)=>list.findIndex(other=>other.title.trim().toLowerCase()===item.title.trim().toLowerCase())===index);
- const allCategories=[...new Set<string>(localGifts.map(entry=>entry.data.category))];
+ const allCategories=[...new Set<string>(localGifts.flatMap(entry=>entryCategories(entry.data)))];
  const orderedCategories=[...preferredCategories,...allCategories.filter(category=>!preferredCategories.includes(category))];
  const collections=orderedCategories.flatMap(category=>{
-  const products=uniqueByTitle(localGifts.filter(entry=>entry.data.category===category)).slice(0,4);
+  const products=uniqueByTitle(localGifts.filter(entry=>entryCategories(entry.data).includes(category))).slice(0,4);
   return products.length?[{category,products}]:[];
  });
  const carouselSlides=homeServices.flatMap(([path,title,,image],index)=>{
@@ -104,13 +104,23 @@ export default async function Home(){
   {id:'promo-design',kind:'hero',slug:'promo-design',title:'Creativity that',description:'Professional designs for your business, celebrations and brand.',image:'/studio/logo-design.jpg',price:null,position:4,published:true,data:{emphasis:'brings ideas to life.',first:'Explore Design Services',firstLink:'/design',second:'Request a design',secondLink:'/design',alt:'Graphic design and branding services'}},
  ];
  const heroSlides:Entry[]=[...slides,...studioPromos].filter((slide,index,list)=>list.findIndex(item=>item.id===slide.id)===index).slice(0,5);
- const categoryItems=entries.some(entry=>entry.kind==='category')?entries.filter(entry=>entry.kind==='category'&&entry.data.enabled!==false).map(entry=>({name:entry.title,image:entry.image||categoryPhoto(entry.title),href:entry.data.href||'/gifts?category='+encodeURIComponent(entry.data.category||entry.title),translations:entry.data.translations})):collections.map(({category})=>({name:category,image:categoryPhoto(category),href:'/gifts?category='+encodeURIComponent(category),count:localGifts.filter(entry=>entry.data.category===category).length}));
+ const darkHeroSlides=heroSlides.map((slide,index)=>({
+  eyebrow:index===0?'PERSONALISED WITH LOVE':(slide.slug==='promo-wedding'?'WEDDING & PORTRAITS':slide.slug==='promo-design'?'DESIGN & PRINT':slide.slug==='promo-rentals'?'CAMERA & GEAR':'NCK CREATIVE STUDIO'),
+  title:slide.title,
+  emphasis:typeof slide.data.emphasis==='string'?slide.data.emphasis:undefined,
+  caption:slide.description,
+  image:slide.image,
+  href:typeof slide.data.firstLink==='string'&&slide.data.firstLink?slide.data.firstLink:(slide.data.href||'/gifts'),
+  cta:typeof slide.data.first==='string'&&slide.data.first?slide.data.first:'Explore collection',
+  alt:typeof slide.data.alt==='string'?slide.data.alt:slide.title,
+ }));
+ const categoryItems=entries.some(entry=>entry.kind==='category')?entries.filter(entry=>entry.kind==='category'&&entry.data.enabled!==false).map(entry=>({name:entry.title,image:entry.image||categoryPhoto(entry.title),href:entry.data.href||'/gifts?category='+encodeURIComponent(entry.data.category||entry.title),translations:entry.data.translations})):collections.map(({category})=>({name:category,image:categoryPhoto(category),href:'/gifts?category='+encodeURIComponent(category),count:localGifts.filter(entry=>entryCategories(entry.data).includes(category)).length}));
  const quickShop=uniqueByTitle([...localGifts.filter(entry=>entry.data.quickShop),...featuredProducts,...collections.flatMap(collection=>collection.products)]).slice(0,8);
  return <Shell entries={entries} demo={demo} home={localGifts.length>0}><div className={localGifts.length?'wrap naga-modern-home':'wrap'}>{localGifts.length>0&&<CategoryRail categories={categoryItems} label="Shop by category"/>}{!localGifts.length&&<Hero slides={homeSlides}/>}{failed&&<p role="alert">Studio content is temporarily unavailable.</p>}
  {sections.map(section=>{const type=String(section.data.type);const selected=Array.isArray(section.data.entries)?section.data.entries:[];const items=entries.filter(e=>e.kind===type&&(!selected.length||selected.includes(e.slug)));return <section id={type==='division'?'services':section.slug} key={section.id} className={'home-section section-'+type}>{type!=='division'&&<Heading title={section.title} description={section.description} href={section.data.href||paths[type]} label={section.data.linkLabel||(type==='package'?'View All Packages':type==='portfolio'?'View Full Gallery':undefined)}/>} {section.image&&<img className="section-image" src={section.image} alt={section.data.alt||''} loading="lazy"/>}{['page','faq','testimonial'].includes(type)?<div className="records">{items.map(item=><article className="panel" key={item.id}><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>:<Cards type={type} entries={items} scrollLabel={["product","equipment","design","portfolio"].includes(type)?section.title:undefined} grid={type==='product'}/>} {demo&&<DemoHighlights type={type}/>}</section>})}
  {!sections.length&&!localGifts.length&&<section className="empty"><h1>NCK Creative Studio</h1><p>The studio is preparing its catalogue.</p></section>}
  {localGifts.length>0&&<>
-  <section className="editorial-hero image-only-hero" aria-label="Studio advertisements"><HeroServices slides={slides.length?slides.map(slide=>({title:slide.title,caption:slide.data.caption||slide.description,image:slide.image,href:slide.data.href||slide.data.firstLink||'/gifts'})):undefined}/></section>
+  <DarkHero slides={darkHeroSlides}/>
   <HomeOffers offers={[
     {title:'Personalised favourites',caption:'Gifts made with your favourite memories',image:'/studio/cushion.jpg',href:'/gifts',action:'Shop gifts'},
     {title:'Gifts from ₹99',caption:'Small surprises, big smiles',image:'/studio/keyring.jpg',href:'/gifts',action:'Find a gift'},

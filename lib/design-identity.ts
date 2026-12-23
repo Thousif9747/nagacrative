@@ -1,7 +1,7 @@
 import {cookies} from 'next/headers';
 import {createHash,randomBytes} from 'node:crypto';
 import {db} from './supabase';
-import {studioAuth} from './studio-auth';
+import {studioAuth} from './neon-auth';
 export async function designIdentity(createGuest=false){
  const supabase=await db();if(supabase){const {data:{user}}=await supabase.auth.getUser();if(user)return {scope:'supabase:'+user.id,email:user.email||'',authenticated:true};}
  if(process.env.NEON_AUTH_BASE_URL&&process.env.NEON_AUTH_COOKIE_SECRET){const {data:session}=await studioAuth().getSession();if(session?.user&&session.user.emailVerified)return {scope:'neon:'+session.user.id,email:session.user.email,authenticated:true};}

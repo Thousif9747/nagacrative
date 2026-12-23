@@ -1,7 +1,68 @@
 import imported from '../docs/local-product-catalogue-full.json';
+import mugCatalogue from '../docs/chethu-mugs.json';
 import type {Entry} from './catalog';
-import {readdir} from 'node:fs/promises';
+import {readdir,readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {join} from 'node:path';
+import {layoutForCategory} from './design-draft';
+
+export type ChethuProduct={slug:string;name:string;price:number;originalPrice?:number;image:string;category?:string;categories?:string[];description?:string;layout?:unknown};
+
+const categoryTitles:Record<string,string>={
+ 'mugs':'Mugs','photo-frames':'Photo frames','frames':'Photo frames','keyrings':'Keyrings','keychains':'Keyrings',
+ 'cushions':'Cushions','pillows':'Cushions','apparel':'Apparel','t-shirts':'Apparel','bottles':'Bottles & flasks',
+ 'flasks':'Bottles & flasks','phone-cases':'Phone cases','acrylic':'Acrylic gifts','led-gifts':'LED gifts',
+ 'canvas':'Canvas prints','clocks':'Clocks & keepsakes','magnifiers':'Other gifts','stationery':'Stationery',
+ 'chocolates':'Chocolates','gift-sets':'Gift sets','name-boards':'Name boards','calendars':'Calendars',
+ 'electronics':'Electronics','small-gifts':'Small gifts','soft-toys':'Soft toys',
+};
+const titleCase=(slug:string)=>slug.replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+export function chethuCategory(file:string,itemCategory?:string):string{
+ if(itemCategory)return itemCategory;
+ const base=file.replace(/^chethu-/i,'').replace(/\.json$/i,'').toLowerCase();
+ return categoryTitles[base]||titleCase(base);
+}
+function chethuEntry(item:ChethuProduct,file:string,index:number):Entry|null{
+ const slug=String(item.slug||'').trim();
+ if(!slug||!item.name||!Number.isFinite(item.price))return null;
+ const category=chethuCategory(file,item.category);
+ const categories=[...new Set([category,...(Array.isArray(item.categories)?item.categories.filter((value):value is string=>typeof value==='string'&&value.trim().length>0):[])])];
+ const fileSlug=file.replace(/\.json$/i,'');
+ const folder=fileSlug==='chethu-mugs'?'chethu-mugs':fileSlug.replace(/^chethu-/,'');
+ let image=item.image;
+ if(item.image&&!item.image.startsWith('/')&&!item.image.startsWith('http'))image='/'+item.image;
+ if(fileSlug==='chethu-mugs'){
+  const extension=new URL(item.image).pathname.split('.').at(-1)?.toLowerCase()==='jpg'?'jpg':'png';
+  image=`/product-photos/chethu-mugs/${slug}.${extension}`;
+ }else if(image?.startsWith('http')){
+  const extension=new URL(image).pathname.split('.').at(-1)?.toLowerCase();
+  const ext=extension&&['jpg','jpeg','png','webp'].includes(extension)?(extension==='jpeg'?'jpg':extension):'png';
+  const local=`/product-photos/chethu/${folder}/${slug}.${ext}`;
+  if(existsSync(join(process.cwd(),'public',local)))image=local;
+ }
+ const prefix=fileSlug==='chethu-mugs'?'nck-mug':('nck-'+folder.replace(/[^a-z0-9]+/gi,'-').toLowerCase());
+ const id=prefix+'-'+slug;
+ return {id,slug:id,kind:'product',title:item.name,
+  description:item.description||'Personalise this gift with your photo and message.',image,price:item.price,position:index,published:true,
+  data:{reference:true,category,categories,sku:'NCK-'+(fileSlug==='chethu-mugs'?'MUG':folder.replace(/[^a-z0-9]+/gi,'').toUpperCase())+'-'+String(index+1).padStart(3,'0'),
+   gallery:image?[image]:[],alt:item.name,approvedPhotos:image?.startsWith('/'),customisable:true,photoRequired:true,
+   layout:item.layout||(category==='Mugs'?'mug':layoutForCategory(category)),
+   originalPrice:item.originalPrice,priceExact:true,sourceUrl:item.image?.startsWith('http')?item.image:undefined}};
+}
+async function loadChethuEntries():Promise<Entry[]>{
+ const docs=join(process.cwd(),'docs');
+ const files=(await readdir(docs)).filter(name=>/^chethu-.*\.json$/i.test(name)).sort();
+ const out:Entry[]=[],seen=new Set<string>();
+ for(const file of files){
+  const raw=JSON.parse(await readFile(join(docs,file),'utf8'));
+  if(!Array.isArray(raw))continue;
+  raw.forEach((item:ChethuProduct,index:number)=>{
+   const entry=chethuEntry(item,file,index);
+   if(entry&&!seen.has(entry.id)){seen.add(entry.id);out.push(entry)}
+  });
+ }
+ return out;
+}
 
 const productGalleries: Record<string,string> = {
  'personalized magic mirror led photo frame':'round-mirror',
@@ -86,9 +147,11 @@ const sourceEntry = (row: (typeof imported.products)[number], position: number):
    gallery,alt:gallery.length?title+' illustration':(photo?.[2]||'Gift')+' illustration'}};
 };
 
-const referenceEntries = imported.products.map(sourceEntry).sort((a,b)=>Number(b.data.gallery.length>0)-Number(a.data.gallery.length>0));
+const mugEntries:Entry[]=(mugCatalogue as ChethuProduct[]).map((mug,position)=>chethuEntry(mug,'chethu-mugs.json',position)!).filter(Boolean);
+const referenceEntries=mugEntries;
 
 export async function loadReferenceEntries(){
+ const chethu=await loadChethuEntries();
  const files=await readdir(join(process.cwd(),'public','product-photos'),{withFileTypes:true});
  const bySku=new Map<string,{file:string;position:number}[]>();
  for(const entry of files){
@@ -100,8 +163,8 @@ export async function loadReferenceEntries(){
   list.push({file:entry.name,position:Number(match[2])});
   bySku.set(sku,list);
  }
- if(!bySku.size)return referenceEntries;
- return referenceEntries.map(entry=>{
+ if(!bySku.size)return chethu.length?chethu:referenceEntries;
+ return chethu.map(entry=>{
   const photos=bySku.get(entry.data.sku);
   if(!photos?.length)return entry;
   const gallery=photos.sort((a,b)=>a.position-b.position||a.file.localeCompare(b.file)).map(photo=>'/product-photos/'+photo.file);

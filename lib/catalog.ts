@@ -1,6 +1,11 @@
 import {publicDb} from './supabase';
 import references from './gift-import.json';
 export type Entry={id:string;kind:string;slug:string;title:string;description:string;image:string;price:number|null;position:number;published:boolean;data:Record<string,any>};
+export function entryCategories(data:Record<string,unknown>):string[]{
+ const extra=Array.isArray(data.categories)?data.categories.filter((value):value is string=>typeof value==='string'&&value.length>0):[];
+ const primary=typeof data.category==='string'?data.category:'';
+ return [...new Set([primary,...extra].filter(Boolean))];
+}
 const item=(kind:string,slug:string,title:string,description='',image='',price:number|null=null,data:Entry['data']={}):Entry=>({id:slug,kind,slug,title,description,image:image?'/studio/'+image+'.jpg':'',price,position:0,published:true,data});
 export const divisions=[
  ['photography','Photography & Films','Wedding, pre-wedding, birthday and all types of shoots','camera'],
@@ -8,7 +13,7 @@ export const divisions=[
  ['design','Graphic Design','Logos, invitations, banners, posters and printing','design'],
  ['rentals','Camera Rentals','Cameras, lenses, lights, gimbals and accessories','drone'],
 ];
-const sample=[
+export const sample=[
  item('settings','studio','NCK Creative Studio','Your one-stop shop for customised gifts, photography and design.','',null,{location:'Malur, Karnataka'}),
  item('hero','wedding','Every Moment Deserves Something','From timeless photography to personalised gifts and creative designs, we bring your special moments to life.','hero',null,{emphasis:'Extraordinary.',alt:'Indian wedding couple',first:'Explore Our Services',firstLink:'#services',second:'Shop Personalised Gifts',secondLink:'/gifts'}),
  item('hero','gifting','Make It Personal','Turn a favourite photo and a few words into a keepsake.','mug',null,{emphasis:'Make It Yours.',first:'Explore Gifts',firstLink:'/gifts'}),
@@ -58,8 +63,9 @@ const sample=[
  item('page','rental-terms','Rental terms preview','Studio approval, pickup arrangements and deposit handling are shown as a demonstration.'),
  ...[['division','Explore Our Services',''],['occasion','Shop By Occasion','Find the perfect personalised gift for every special moment.'],['package','Featured Event Packages','Complete celebration with decoration, photography and more.'],['portfolio','Our Photography Portfolio','A glimpse of the beautiful stories we have captured.'],['product','Trending Gifts','Thoughtful keepsakes for your favourite people.'],['personalise','Make It Yours','From the first photo to the finished keepsake.'],['equipment','Camera & Equipment Rentals','Gear for your next production.'],['design','Graphic Design & Printing','Creative design for personal, business and event needs.'],['benefits','All Your Creative Needs, One Studio',''],['testimonial','Customer Stories','Review section preview'],['social','Studio Highlights','Explore photography, celebrations and design examples.'],['visit','Visit Our Studio','Malur, Karnataka'],['faq','Frequently Asked Questions','']].map(([type,title,description],i)=>item('section','section-'+i,title,description,'',null,{type}))
 ];
+let dbUnavailableLogged=false;
 export async function getCatalog(){
- if(process.env.NAGA_DEMO==='true')return {entries:sample,demo:true,failed:false};
+ if(process.env.NAGA_DEMO==='true')return {entries:sample,demo:true,failed:false,unconfigured:false};
  const localCatalog=async()=>{
   const {loadReferenceEntries}=await import('./reference-catalogue');
   const referenceEntries=await loadReferenceEntries();
@@ -68,10 +74,15 @@ export async function getCatalog(){
     ['photo','design'].includes(entry.kind)?{...entry,data:{...entry.data,enquiryOnly:true}}:entry);
   return {entries:[...studioEntries,...referenceEntries],demo:false,failed:false,unconfigured:true};
  };
- if(process.env.DATABASE_URL){
+ const explicitPostgres=Boolean(process.env.PG_CONNECTION_STRING||process.env.PG_LOCAL_SOCKET==='true');
+ const useNeon=process.env.NAGA_USE_NEON==='true';
+ // Local catalogue is the default so an unavailable Neon database never blocks the storefront.
+ // Enable a database catalogue with PG_CONNECTION_STRING, PG_LOCAL_SOCKET=true or NAGA_USE_NEON=true.
+ if(!explicitPostgres&&!useNeon)return localCatalog();
+ if(process.env.DATABASE_URL||explicitPostgres||(process.env.NODE_ENV==='development'&&process.env.NAGA_ADMIN_PREVIEW==='true')){
   try{const {studioSql}=await import('./neon');const rows=await studioSql()`select * from studio_catalog where published order by position,created_at`;return {entries:rows.map(row=>({...row,price:row.price===null?null:Number(row.price)})) as Entry[],demo:false,failed:false,unconfigured:true};}
   catch(error){
-   console.error('Studio catalogue unavailable',error instanceof Error?error.message:'Unknown error');
+   if(!dbUnavailableLogged){dbUnavailableLogged=true;console.warn('Studio catalogue falling back to local data:',error instanceof Error?error.message:'Unknown error')}
    return localCatalog();
   }
  }
@@ -79,7 +90,7 @@ export async function getCatalog(){
  if(!client)return localCatalog();
  const {data,error}=await client.from('catalog').select('*').eq('published',true).order('position').order('created_at').limit(1000);
  if(error){console.error('Studio catalogue unavailable',error.message);return localCatalog();}
- return {entries:(data??[]) as Entry[],demo:false,failed:false};
+ return {entries:(data??[]) as Entry[],demo:false,failed:false,unconfigured:false};
 }
 export const money=(paise:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:paise%100?2:0}).format(paise/100);
 export const kinds=['settings','hero','navigation','section','division','category','collection','occasion','product','photo','package','portfolio','design','equipment','page','faq','testimonial','media'];

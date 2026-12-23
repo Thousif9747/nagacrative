@@ -35,7 +35,7 @@ export function Shell({entries,demo,children,home=false}:{entries:Entry[];demo:b
  const searchItems=entries.filter(e=>['product','equipment','design','package','photo','portfolio'].includes(e.kind)).slice(0,400).map(e=>({title:e.title,href:(paths[e.kind]||'/pages')+'/'+e.slug,category:typeof e.data.category==='string'?e.data.category:undefined,image:e.image||undefined,keywords:e.description}));
  const brand=<><img src={studio?.image||'/studio/nck-logo.png'} alt="NCK Creative Studio logo"/><span><b>NCK</b><small>CREATIVE STUDIO</small></span></>;
  const enquiry=whatsappLink(whatsapp,'Hello NCK Creative Studio, I have an enquiry.');
- return <><div className="top"><div className="wrap topline"><span><MapPin size={15}/> {studio?.data.location||'Malur, Karnataka'}</span>{studio?.data.hours&&<span>{studio.data.hours}</span>}<span className="push">{announcementVisible&&(announcementHref?<a href={announcementHref}>{announcement}</a>:announcement)}</span><a href={'tel:'+phone.replace(/[^+0-9]/g,'')}>{phone}</a><a href={enquiry} target='_blank' rel='noopener noreferrer'><T k="header.whatsapp">WhatsApp</T></a></div></div>
+ return <><div className={home?'top nck-home-top':'top'}><div className="wrap topline"><span><MapPin size={15}/> {studio?.data.location||'Malur, Karnataka'}</span>{studio?.data.hours&&<span>{studio.data.hours}</span>}<span className="push">{announcementVisible&&(announcementHref?<a href={announcementHref}>{announcement}</a>:announcement)}</span><a href={'tel:'+phone.replace(/[^+0-9]/g,'')}>{phone}</a><a href={enquiry} target='_blank' rel='noopener noreferrer'><T k="header.whatsapp">WhatsApp</T></a></div></div>
  <header className={home?'nck-home-header':undefined}>
   <div className="wrap header">
    <Link href="/" className="brand">{brand}</Link>
@@ -82,7 +82,7 @@ export function Cards({type,entries,scrollLabel,grid}:{type:string;entries:Entry
  return <article key={e.id} className="card"><Link href={link} className="card-img"><Media entry={e}/></Link>{type==='product'&&<Favorite id={e.id}/>}<div className="card-copy">
  <Link className="card-title" href={link}>{type==='division'&&<span className="badge-icon"><Icon size={19}/></span>}<ContentText fallback={e.title} translations={e.data.translations}/></Link>
  {e.data.reference&&<p>{e.data.category}</p>}
- {e.price!==null&&<strong className="price">{e.data.reference&&<small><T k="common.from">From</T>{' '}</small>}{money(e.price)}{type==='equipment'&&<small> / day</small>}</strong>}
+ {e.price!==null&&<strong className="price">{e.data.reference&&!e.data.priceExact&&<small><T k="common.from">From</T>{' '}</small>}{money(e.price)}{type==='equipment'&&<small> / day</small>}</strong>}
  {type==='product'&&e.price!==null&&typeof e.data.originalPrice==='number'&&e.data.originalPrice>e.price&&<p><del className="was">{money(e.data.originalPrice)}</del><span className="discount">{Math.round((1-e.price/e.data.originalPrice)*100)}% off</span></p>}
  {type==='product'&&Array.isArray(e.data.variants)&&e.data.variants.length>0&&<p>{e.data.variants.join(' · ')}</p>}
  {type==='product'&&<ProductCardActions product={{id:e.id,slug:e.slug,title:e.title,description:e.description,image:e.image,price:e.price,customisable:Boolean(e.data.customisable),variants:Array.isArray(e.data.variants)?e.data.variants:[],available:e.data.available!==false&&e.data.stock!==0,translations:e.data.translations}}/>}

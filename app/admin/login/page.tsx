@@ -1,4 +1,9 @@
 import Link from 'next/link';
 import {AdminLogin} from '../../../components/admin-login';
+import {studioAuthConfigured} from '../../../lib/studio-auth';
+import {localAdminConfig} from '../../../lib/local-admin-auth';
 export const metadata={title:'Owner sign in',robots:{index:false,follow:false}};
-export default async function Login({searchParams}:{searchParams:Promise<{verify?:string;message?:string}>}){const query=await searchParams;return <main className="studio-login"><section className="panel"><Link href="/" className="brand"><img src="/studio/nck-logo.png" alt="NCK Creative Studio logo"/> NCK</Link><span className="eyebrow">STUDIO CONSOLE</span><h1>Your studio.<br/>Under control.</h1><p>Manage products, campaigns and creative services.</p>{query.message&&<p className="notice" role="status">{query.message}</p>}{process.env.DATABASE_URL&&process.env.NEON_AUTH_BASE_URL?<AdminLogin verification={query.verify==='1'}/>:<p className="notice">Configure the Neon database and authentication environment to enable owner sign-in.</p>}</section></main>;}
+export default async function Login({searchParams}:{searchParams:Promise<{error?:string;message?:string}>}){
+ const query=await searchParams;
+ return <main className="studio-login"><section className="panel"><Link href="/" className="brand"><img src="/studio/nck-logo.png" alt="NCK Creative Studio logo"/> NCK</Link><span className="eyebrow">STUDIO CONSOLE</span><h1>Your studio.<br/>Under control.</h1><p>Manage products, campaigns and creative services.</p><AdminLogin ready={studioAuthConfigured()} local={Boolean(localAdminConfig())} error={query.error}/>{query.message&&<p className="notice" role="status">{query.message}</p>}</section></main>;
+}
