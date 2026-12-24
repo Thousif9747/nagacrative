@@ -1,7 +1,7 @@
 import {z} from 'zod';
 import {personalisationSchema,textLayerSchema} from './personalisation';
 export const snapshotSlotSchema=z.object({assetId:z.uuid().optional(),viewId:z.string().max(40).optional(),x:z.number().min(-50).max(50),y:z.number().min(-50).max(50),zoom:z.number().min(1).max(3),rotation:z.number().min(-180).max(270),width:z.number().int().min(0).max(20000),height:z.number().int().min(0).max(20000),flip:z.boolean().optional()});
-export const designSnapshotSchema=z.object({version:z.literal(2),layout:z.enum(['frame','collage','round','mug','text','tee','cushion','phone','keyring','acrylic','bottle','canvas']),variant:z.string().max(120),slots:z.array(snapshotSlotSchema).max(6),textLayers:z.array(textLayerSchema).max(8),personalisation:personalisationSchema,outputs:z.array(z.object({viewId:z.string().max(40),preview:z.uuid().optional(),print:z.uuid().optional()})).max(6)});
+export const designSnapshotSchema=z.object({version:z.literal(2),layout:z.enum(['frame','collage','round','mug','text','tee','cushion','phone','keyring','acrylic','bottle','canvas']),variant:z.string().max(120),slots:z.array(snapshotSlotSchema).max(12),textLayers:z.array(textLayerSchema).max(8),personalisation:personalisationSchema,outputs:z.array(z.object({viewId:z.string().max(40),preview:z.uuid().optional(),print:z.uuid().optional()})).max(6)});
 export type DesignSnapshot=z.infer<typeof designSnapshotSchema>;
 export function validateDesignForProduct(snapshot:DesignSnapshot,product:{data:Record<string,any>},complete=false){
  const parsed=personalisationSchema.safeParse(product.data.personalisation);if(!product.data.customisable||!parsed.success)throw Error('Personalisation is not configured for this product.');

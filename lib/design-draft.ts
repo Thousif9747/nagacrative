@@ -16,7 +16,7 @@ export const layouts:Record<Layout,LayoutSpec>={
 };
 export const isLayout=(value:unknown):value is Layout=>typeof value==='string'&&Object.hasOwn(layouts,value);
 export type TextAlign='left'|'center'|'right';
-export type Slot={file:File|null;x:number;y:number;zoom:number;rotation:number;width:number;height:number;flip?:boolean;viewId?:string};
+export type Slot={file:File|null;x:number;y:number;zoom:number;rotation:number;width:number;height:number;flip?:boolean;fit?:'contain'|'cover';viewId?:string};
 export type Draft={
  layout:Layout;
  slots:Slot[];
@@ -39,7 +39,7 @@ export type Draft={
  activeView?:string;
  remoteId?:string;
 };
-export const blankSlot=():Slot=>({file:null,x:0,y:0,zoom:1,rotation:0,width:0,height:0,flip:false});
+export const blankSlot=():Slot=>({file:null,x:0,y:0,zoom:1,rotation:0,width:0,height:0,flip:false,fit:'cover'});
 
 const categories:Record<string,Layout>={
  'Mugs':'mug','Magic mugs':'mug','Magic mirrors':'round','Photo frames':'frame','Keyrings':'keyring','Cushions':'cushion',

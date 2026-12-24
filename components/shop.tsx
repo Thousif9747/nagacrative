@@ -9,6 +9,7 @@ import {SavedDraftArtwork} from './design-editor';
 import {saveCloudDraft,restoreCloudDraft} from '../lib/cloud-designs';
 import {T} from './t';
 import {readPersonalisation} from '../lib/personalisation';
+import {productPersonalisation} from '../lib/product-personalisation';
 import type {PersonalisationConfig} from '../lib/personalisation';
 const DesignEditor=dynamic(()=>import('./design-editor').then(m=>m.DesignEditor),{loading:()=> <p role="status">Opening personalisation studio…</p>});
 import {blankSlot,isLayout,layouts,loadDraft,saveDraft} from '../lib/design-draft';
@@ -19,8 +20,9 @@ function read(demo:boolean):Line[]{try{return JSON.parse(localStorage.getItem(de
 const write=(lines:Line[],demo:boolean)=>{localStorage.setItem(demo?key:key+'-live',JSON.stringify(lines));window.dispatchEvent(new Event('naga-cart-change'));};
 const rupees=(paise:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(paise/100);
 export function Personalise({id,slug,name,image,price,customisable,required,demo,layout,variants,edit,design,instructions,configuration,cloud}:{id:string;slug:string;name:string;image:string;price:number;customisable:boolean;required:boolean;demo:boolean;layout?:unknown;variants?:string[];edit?:string;design?:string;instructions?:string;configuration?:PersonalisationConfig;cloud?:string}){
- const chosen=isLayout(layout)?layout:'frame';
- const config=readPersonalisation(configuration);
+ const setup=productPersonalisation(name,image,isLayout(layout)?layout:'frame',readPersonalisation(configuration));
+ const chosen=setup.layout;
+ const config=setup.config;
  const enabled=customisable;
  const unitPrice=price+(enabled?(config?.charge||0):0);
  const [draft,setDraft]=useState<Draft>(()=>({layout:chosen,slots:config?Array.from({length:config.photoEnabled?config.maxPhotos:0},(_,i)=>({...blankSlot(),viewId:config.views[Math.min(i,config.views.length-1)].id})):Array.from({length:layouts[chosen].slots},blankSlot),message:'',variant:variants?.[0]||'',productId:id,productSlug:slug,productName:name,personalisation:config,activeView:config?.views[0].id}));

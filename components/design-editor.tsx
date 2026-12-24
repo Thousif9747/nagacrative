@@ -98,6 +98,11 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
  const format=layouts[draft.layout];
  const config=draft.personalisation;
  const productView=config?.views.find(v=>v.id===draft.activeView)||config?.views[0]||fallbackView(draft,image);
+ const uploadedPhotos=draft.slots.filter(item=>item.file).length;
+ const requiredPhotos=draft.slots.length;
+ const printWidth=productView?.printWidth||format.printWidth;
+ const printHeight=productView?.printHeight||format.printWidth/format.ratio;
+ const selectedDpi=slot?.file?Math.round(Math.min(slot.width,slot.height*printWidth/printHeight)/printWidth/slot.zoom):0;
  const textLayers=draftTextLayers(draft);
  const selectedText=textLayers[activeText];
  const textStyle=selectedText?{...draft,fontFamily:selectedText.fontFamily,fontSize:selectedText.fontSize,textColor:selectedText.color,textAlign:selectedText.align,textRotation:selectedText.rotation,textX:selectedText.x,textY:selectedText.y}:draft;
@@ -179,7 +184,9 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
    <figcaption>{view==='product'?'Approximate product preview. The studio confirms the final print proof.':'Dashed line marks the suggested safe area. Final placement is confirmed in your proof.'}</figcaption>
   </figure>
 
-  {config&&<div className="actions" aria-label="Photo slots">{viewSlots(draft,productView?.id).map(({index})=><button key={index} type="button" className="button outline compact" aria-pressed={active===index} onClick={()=>setActive(index)}>Photo {index+1}</button>)}</div>}
+  {config&&<div className="actions" aria-label="Photo slots">{viewSlots(draft,productView?.id).map(({index})=><button key={index} type="button" className="button outline compact" aria-pressed={active===index} onClick={()=>setActive(index)}>{draft.slots.length===2&&draft.layout==='collage'?(index===0?'Left photo':'Right photo'):'Photo '+(index+1)}</button>)}</div>}
+  {draft.slots.length>1&&<p className="editor-photo-note">Add {draft.slots.length} separate photos. Select each position above, then upload its photo. Each appears in the product preview.</p>}
+  <div className="editor-readiness" role="status" aria-live="polite"><strong>{requiredPhotos===0?'Text design':`${uploadedPhotos} of ${requiredPhotos} photos added`}</strong><span>{requiredPhotos===0?'Add your message to complete the design.':uploadedPhotos<requiredPhotos?'Add the remaining photo'+(requiredPhotos-uploadedPhotos===1?'':'s')+' before ordering.':'All photo positions are filled.'}</span>{slot?.file&&<small>Selected photo: about {selectedDpi} DPI at print size · {selectedDpi>=200?'Ready for a sharp print':selectedDpi>=150?'Usable; a larger photo would be sharper':'Choose a larger photo or zoom out for a clearer print'}</small>}</div>
   <div className="editor-templates" role="group" aria-label="Design templates">
    {(config?config.templates.map(t=>({name:t.label,message:t.message,fontFamily:fontOptions[0].value,textColor:t.color,textAlign:'center' as const,textRotation:0})):templates).map(template=><button key={template.name} type="button" className={'template-chip'+(draft.template===template.name?' active':'')} onClick={()=>{const {name,...style}=template;setText({...style,template:name})}}>{template.name}</button>)}
   </div>
@@ -200,8 +207,8 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
      <label><T k="editor.rotation">Rotation</T><input type="range" min={-180} max={180} step={1} value={slot.rotation} onChange={e=>update({rotation:+e.target.value})}/></label>
     </div>
     <div className="actions editor-photo-actions">
-     <button className="button outline compact" type="button" onClick={()=>update({zoom:1,x:0,y:0,rotation:0,flip:false})}>Fit photo</button>
-     <button className="button outline compact" type="button" onClick={()=>update({zoom:1,x:0,y:0,rotation:0,flip:false})}>{draft.layout==='mug'?'Cover whole mug':'Fill print area'}</button>
+     <button className="button outline compact" type="button" aria-pressed={slot.fit==='contain'} onClick={()=>update({fit:'contain',zoom:1,x:0,y:0,rotation:0,flip:false})}>Fit photo</button>
+     <button className="button outline compact" type="button" aria-pressed={slot.fit!=='contain'} onClick={()=>update({fit:'cover',zoom:1,x:0,y:0,rotation:0,flip:false})}>{draft.layout==='mug'?'Cover whole mug':'Fill print area'}</button>
      <button className="button outline compact" type="button" onClick={()=>update({rotation:(slot.rotation+90)%360})}><T k="editor.rotate">Rotate 90°</T></button>
      <button className="button outline compact" type="button" aria-pressed={Boolean(slot.flip)} onClick={()=>update({flip:!slot.flip})}><FlipHorizontal2 size={14} aria-hidden/> Flip</button>
      <button className="button outline compact" type="button" onClick={()=>update({x:0,y:0})}><T k="editor.centre">Centre</T></button>

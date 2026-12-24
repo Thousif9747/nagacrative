@@ -1,6 +1,8 @@
 import type {Draft,Slot} from './design-draft';
 import {fonts} from './personalisation';
 import type {TextLayer,PrintView} from './personalisation';
+import {mugPreviewView} from './mug-preview';
+import {productPhotoRegions} from './product-photo-regions';
 export function draftTextLayers(draft:Draft):TextLayer[]{return draft.textLayers??(draft.message?[{id:'legacy-message',text:draft.message,fontFamily:draft.fontFamily||fonts[0],fontSize:draft.fontSize||36,color:draft.textColor||'#171717',align:draft.textAlign||'center',weight:600,x:draft.textX||0,y:draft.textY||0,rotation:draft.textRotation||0}]:[]);}
 export function viewSlots(draft:Draft,viewId?:string){return draft.slots.map((slot,index)=>({slot,index})).filter(({slot})=>!slot.viewId||!viewId||slot.viewId===viewId);}
 function wrap(context:CanvasRenderingContext2D,text:string,maxWidth:number){const result:string[]=[];for(const paragraph of text.split('\n')){let line='';for(const word of paragraph.split(/\s+/)){const test=line?line+' '+word:word;if(context.measureText(test).width>maxWidth&&line){result.push(line);line=word;}else line=test;}result.push(line);}return result.slice(0,12);}
@@ -9,11 +11,11 @@ async function imageBitmap(src:string|Blob){return typeof src==='string'?createI
 export async function renderFlatArtwork(draft:Draft,view:PrintView):Promise<HTMLCanvasElement>{
  const canvas=document.createElement('canvas');canvas.width=Math.round(view.printWidth*view.dpi);canvas.height=Math.round(view.printHeight*view.dpi);
  const context=canvas.getContext('2d');if(!context)throw Error('Canvas is not available.');const {width,height}=canvas;
- const photos=viewSlots(draft,view.id);const columns=draft.layout==='collage'?Math.max(1,photos.length):1;
- for(let i=0;i<photos.length;i++){const {slot}=photos[i];if(!slot.file)continue;const bitmap=await imageBitmap(slot.file);const cellW=width/columns,cellH=height;
-  context.save();context.beginPath();context.rect(i*cellW,0,cellW,cellH);context.clip();
-  const scale=Math.max(cellW/bitmap.width,cellH/bitmap.height)*slot.zoom;
-  context.translate(i*cellW+cellW/2+slot.x*cellW/100,cellH/2+slot.y*cellH/100);
+ const photos=viewSlots(draft,view.id);const columns=draft.layout==='collage'?(photos.length<=3?Math.max(1,photos.length):Math.ceil(Math.sqrt(photos.length))):1;const rows=Math.ceil(photos.length/columns);
+ for(let i=0;i<photos.length;i++){const {slot}=photos[i];if(!slot.file)continue;const bitmap=await imageBitmap(slot.file);const cellW=width/columns,cellH=height/Math.max(1,rows);
+  context.save();context.beginPath();context.rect((i%columns)*cellW,Math.floor(i/columns)*cellH,cellW,cellH);context.clip();
+  const scale=(slot.fit==='contain'?Math.min(cellW/bitmap.width,cellH/bitmap.height):Math.max(cellW/bitmap.width,cellH/bitmap.height))*slot.zoom;
+  context.translate((i%columns)*cellW+cellW/2+slot.x*cellW/100,Math.floor(i/columns)*cellH+cellH/2+slot.y*cellH/100);
   context.scale(slot.flip?-1:1,1);context.rotate(slot.rotation*Math.PI/180);
   context.drawImage(bitmap,-bitmap.width*scale/2,-bitmap.height*scale/2,bitmap.width*scale,bitmap.height*scale);context.restore();bitmap.close();
  }
@@ -24,7 +26,11 @@ export async function renderFlatArtwork(draft:Draft,view:PrintView):Promise<HTML
  return canvas;
 }
 export async function renderProductPreview(draft:Draft,view:PrintView){
- const base=await imageBitmap(view.mockup),canvas=document.createElement('canvas');const scale=Math.min(1,1800/base.width);canvas.width=Math.round(base.width*scale);canvas.height=Math.round(base.height*scale);const context=canvas.getContext('2d');if(!context)throw Error('Canvas is not available.');context.drawImage(base,0,0,canvas.width,canvas.height);base.close();const art=await renderFlatArtwork(draft,view),a=view.area,w=canvas.width*a.width/100,h=canvas.height*a.height/100;context.save();context.translate(canvas.width*(a.x+a.width/2)/100,canvas.height*(a.y+a.height/2)/100);context.rotate(a.rotation*Math.PI/180);context.translate(-w/2,-h/2);roundClip(context,w,h,a.shape);context.drawImage(art,0,0,w,h);context.restore();if(view.overlay){const overlay=await imageBitmap(view.overlay);context.drawImage(overlay,0,0,canvas.width,canvas.height);overlay.close();}return canvas;
+ view=mugPreviewView(view,draft.layout);
+ const base=await imageBitmap(view.mockup),canvas=document.createElement('canvas');const scale=Math.min(1,1800/base.width);canvas.width=Math.round(base.width*scale);canvas.height=Math.round(base.height*scale);const context=canvas.getContext('2d');if(!context)throw Error('Canvas is not available.');context.fillStyle='#ffffff';context.fillRect(0,0,canvas.width,canvas.height);context.drawImage(base,0,0,canvas.width,canvas.height);base.close();
+ const regions=productPhotoRegions(draft.productSlug);
+ if(regions){for(let i=0;i<regions.length;i++){const slot=draft.slots[i];if(!slot?.file)continue;const region=regions[i],bitmap=await imageBitmap(slot.file),x=canvas.width*region.x/100,y=canvas.height*region.y/100,w=canvas.width*region.width/100,h=canvas.height*region.height/100;context.save();context.beginPath();if(region.round)context.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);else context.rect(x,y,w,h);context.clip();const fitScale=(slot.fit==='contain'?Math.min(w/bitmap.width,h/bitmap.height):Math.max(w/bitmap.width,h/bitmap.height))*slot.zoom;context.translate(x+w/2+slot.x*w/100,y+h/2+slot.y*h/100);context.scale(slot.flip?-1:1,1);context.rotate(slot.rotation*Math.PI/180);context.drawImage(bitmap,-bitmap.width*fitScale/2,-bitmap.height*fitScale/2,bitmap.width*fitScale,bitmap.height*fitScale);context.restore();bitmap.close();}for(const layer of draftTextLayers(draft).filter(layer=>layer.text.trim()&&(!layer.viewId||layer.viewId===view.id))){context.save();const size=Math.max(12,layer.fontSize*canvas.width/600);context.font=layer.weight+' '+size+'px '+layer.fontFamily;context.fillStyle=layer.color;context.textAlign=layer.align;context.textBaseline='middle';context.translate(canvas.width*(.5+layer.x/100),canvas.height*(.5+layer.y/100));context.rotate(layer.rotation*Math.PI/180);wrap(context,layer.text,canvas.width*.8).forEach((line,index,lines)=>context.fillText(line,0,(index-(lines.length-1)/2)*size*1.2));context.restore();}return canvas;}
+ const art=await renderFlatArtwork(draft,view),a=view.area,w=canvas.width*a.width/100,h=canvas.height*a.height/100;context.save();context.translate(canvas.width*(a.x+a.width/2)/100,canvas.height*(a.y+a.height/2)/100);context.rotate(a.rotation*Math.PI/180);context.translate(-w/2,-h/2);if(draft.layout==='mug'){context.beginPath();context.moveTo(0,0);context.lineTo(w,0);context.lineTo(w,h*.92);context.quadraticCurveTo(w,h,w*.5,h);context.quadraticCurveTo(0,h,0,h*.92);context.closePath();context.clip();}else roundClip(context,w,h,a.shape);context.drawImage(art,0,0,w,h);context.restore();if(view.overlay){const overlay=await imageBitmap(view.overlay);context.drawImage(overlay,0,0,canvas.width,canvas.height);overlay.close();}return canvas;
 }
 export function canvasBlob(canvas:HTMLCanvasElement):Promise<Blob>{return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Image export failed.')),'image/png'));}
 export async function printBlob(draft:Draft,view:PrintView){return pngDpi(await canvasBlob(await renderFlatArtwork(draft,view)),view.dpi);}
