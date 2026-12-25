@@ -10,7 +10,10 @@ export async function GET(_request:Request,{params}:{params:Promise<{id:string}>
  if(!publicImage&&!await studioOwner())return new Response('Not found',{status:404});
  const rows=await sql`select * from studio_media where id=${id}`;
  if(!rows.length)return new Response('Not found',{status:404});
- const object=await mediaClient().send(new GetObjectCommand({Bucket:process.env.NAGA_MEDIA_BUCKET,Key:rows[0].object_key}));
+ const objectKey=String(rows[0].object_key||'');
+ const headers={'Content-Type':String(rows[0].content_type),'Cache-Control':publicImage?'public, max-age=60, s-maxage=60':'private, no-store','X-Content-Type-Options':'nosniff'};
+ if(objectKey.startsWith('db:'))return new Response(new Uint8Array(Buffer.from(objectKey.slice(3),'base64')),{headers});
+ const object=await mediaClient().send(new GetObjectCommand({Bucket:process.env.NAGA_MEDIA_BUCKET,Key:objectKey}));
  const bytes=await object.Body!.transformToByteArray();
- return new Response(new Uint8Array(bytes).buffer,{headers:{'Content-Type':rows[0].content_type,'Cache-Control':publicImage?'public, max-age=60, s-maxage=60':'private, no-store','X-Content-Type-Options':'nosniff'}});
+ return new Response(new Uint8Array(bytes).buffer,{headers:headers});
 }
