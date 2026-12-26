@@ -13,7 +13,12 @@ export async function uploadStudioMedia(file:File){
   await mediaClient().send(new PutObjectCommand({Bucket:process.env.NAGA_MEDIA_BUCKET,Key:key,Body:bytes,ContentType:file.type}));
  }catch{
   // S3-compatible endpoint can be unavailable (for example quota exhausted); store in Postgres so admin uploads keep working.
-  storedKey='db:'+bytes.toString('base64');
+  // S3 endpoint unavailable (for example quota exhausted): store bytes in studio_catalog JSONB (no indexed 8KB limit).
+  storedKey='db:'+id;
+  const sql=studioSql();
+  await sql`insert into studio_catalog(id,kind,slug,title,description,image,price,position,published,data) values(${id},'media',${id},${file.name.slice(0,200)},'','',null,0,false,${JSON.stringify({contentType:file.type,base64:bytes.toString('base64')})}::jsonb) on conflict(id) do update set data=excluded.data`;
+  await sql`insert into studio_media(id,object_key,content_type,filename) values(${id},${storedKey},${file.type},${file.name.slice(0,200)}) on conflict(id) do nothing`;
+  return '/media/'+id;
  }
  await studioSql()`insert into studio_media(id,object_key,content_type,filename) values(${id},${storedKey},${file.type},${file.name.slice(0,200)})`;
  return '/media/'+id;
