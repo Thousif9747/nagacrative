@@ -32,7 +32,7 @@ export function createStudioData(getSql:()=>Promise<StudioSql>){
    return rows.length?{email:String(rows[0].email)}:null;
   },
   async stats():Promise<{kind:string;total:number;live:number}[]>{
-   return (await sql`select kind,count(*)::int as total,count(*) filter(where published)::int as live from studio_catalog group by kind`).map(row=>({kind:String(row.kind),total:Number(row.total),live:Number(row.live)}));
+   return (await sql`select kind,count(*)::int as total,count(*) filter(where published)::int as live from studio_catalog where kind<>'media' group by kind`).map(row=>({kind:String(row.kind),total:Number(row.total),live:Number(row.live)}));
   },
   async categories():Promise<string[]>{
    return (await sql`select title from studio_catalog where kind='category' order by position,title`).map(row=>String(row.title));

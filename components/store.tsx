@@ -79,7 +79,8 @@ export function Cards({type,entries,scrollLabel,grid}:{type:string;entries:Entry
  const cards=entries.map((e,i)=>{
  const link=type==='division'?'/'+e.slug:(paths[type]||'/pages')+'/'+e.slug;
  const Icon=iconFor(type);
- return <article key={e.id} className="card"><Link href={link} className="card-img"><Media entry={e}/></Link>{type==='product'&&<Favorite id={e.id}/>}<div className="card-copy">
+ const off=type==='product'&&e.price!==null&&typeof e.data.originalPrice==='number'&&e.data.originalPrice>e.price?Math.round((1-e.price/e.data.originalPrice)*100):0;
+ return <article key={e.id} className="card"><Link href={link} className="card-img"><Media entry={e}/>{off>0&&<span className="discount-badge">{off}% off</span>}</Link>{type==='product'&&<Favorite id={e.id}/>}<div className="card-copy">
  <Link className="card-title" href={link}>{type==='division'&&<span className="badge-icon"><Icon size={19}/></span>}<ContentText fallback={e.title} translations={e.data.translations}/></Link>
  {e.data.reference&&<p>{e.data.category}</p>}
  {e.price!==null&&<strong className="price">{e.data.reference&&!e.data.priceExact&&<small><T k="common.from">From</T>{' '}</small>}{money(e.price)}{type==='equipment'&&<small> / day</small>}</strong>}

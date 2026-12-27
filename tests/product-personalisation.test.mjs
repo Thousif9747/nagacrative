@@ -89,5 +89,5 @@ test('each imported product receives a valid product-specific placement',()=>{
    checked++;
   }
  }
- assert.ok(checked>=68);
+ assert.ok(checked>=75);
 });

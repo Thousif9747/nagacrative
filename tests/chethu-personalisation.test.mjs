@@ -8,7 +8,7 @@ const {readPersonalisation}=require('../lib/personalisation.ts');
 
 test('every local Chethu product has a valid product-photo mockup and printable area',async()=>{
  const rows=await loadReferenceEntries();
- assert.equal(rows.length,68);
+ assert.equal(rows.length,75);
  for(const row of rows){
   assert.equal(typeof row.data.personalisation,'object',row.id+' missing personalisation');
   assert.ok(readPersonalisation(row.data.personalisation),row.id+' invalid config');

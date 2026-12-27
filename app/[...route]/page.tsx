@@ -67,7 +67,7 @@ export default async function Page({params,searchParams}:Props){
     <section className="panel gift-reference-info">
      <Link className="gift-category-tag" href={categoryUrl}>{category}</Link>
      <h1><ContentText fallback={entry.title} translations={entry.data.translations}/></h1>
-     <p className="gift-detail-price">{!entry.data.priceExact&&<span>From</span>} <strong>{money(entry.price!)}</strong>{entry.data.priceExact&&typeof entry.data.originalPrice==='number'&&<del>{money(entry.data.originalPrice)}</del>}</p>
+     <p className="gift-detail-price">{!entry.data.priceExact&&<span>From</span>} <strong>{money(entry.price!)}</strong>{entry.data.priceExact&&typeof entry.data.originalPrice==='number'&&<><del>{money(entry.data.originalPrice)}</del>{entry.data.originalPrice>entry.price!&&<span className="discount-badge inline">{Math.round((1-entry.price!/entry.data.originalPrice)*100)}% off</span>}</>}</p>
      <p>{entry.data.priceExact?'Confirm pickup timing with the studio before ordering.':'Final price and pickup timing depend on the option you choose.'}</p>
      {entry.description&&<p className="gift-detail-description"><ContentText fallback={entry.description} translations={entry.data.translations} field="description"/></p>}
      <p className="gift-reference-code">Product code {entry.data.sku}</p>

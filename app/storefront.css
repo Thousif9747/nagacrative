@@ -513,3 +513,70 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .admin-gallery-thumb img{width:100%;height:84px;object-fit:contain;background:#f7faff}
 .admin-gallery-thumb span{display:block;padding:4px;font-size:11px;font-weight:700;color:#0d1e38;background:#e8f1ff}
 .admin-gallery-thumb.active span{background:#1d4ed8;color:#fff}
+
+/* Modern navy + white studio console */
+.studio-console{grid-template-columns:264px minmax(0,1fr);background:#f3f6fb;color:#10243f}
+.studio-console .console-sidebar{background:linear-gradient(180deg,#0d1e38,#102b52);border-right:1px solid #1d3e6b;color:#e8f1ff;padding:22px 16px;gap:16px}
+.studio-console .console-sidebar .brand{color:#fff;padding:4px 8px 14px;border-bottom:1px solid #ffffff1a}
+.studio-console .console-sidebar .brand b{color:#fff}
+.studio-console .console-sidebar .brand small{color:#b9cde8}
+.studio-console .console-status{border:1px solid #ffffff26;background:#ffffff14;color:#e8f1ff;border-radius:12px;padding:11px 12px;font-size:11px;font-weight:600}
+.studio-console .console-nav-label{color:#8ea9d0;font-size:10px;letter-spacing:.14em;padding:12px 12px 6px}
+.studio-console .console-sidebar nav>a{color:#c9dbf2;border-radius:11px;padding:11px 13px;font-size:13px;transition:background .18s,color .18s}
+.studio-console .console-sidebar nav>a:hover{background:#ffffff14;color:#fff}
+.studio-console .console-sidebar nav>a[aria-current=page]{background:#fff;color:#0d1e38;font-weight:700;box-shadow:0 6px 16px #0003}
+.studio-console .console-sidebar nav>a[aria-current=page] svg{color:#1d4ed8}
+.studio-console .console-store-link{color:#c9dbf2;border-top:1px solid #ffffff1a;padding-top:14px;font-weight:600}
+.studio-console .console-sidebar form button{color:#c9dbf2;font-size:13px}
+.studio-console .console-topbar{position:sticky;top:0;z-index:8;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid #dbe5f3;padding:16px 30px;color:#4a6280;font-weight:600}
+.studio-console .console-owner{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#e8f1ff;color:#0d1e38;font-size:12px;font-weight:700}
+.studio-console .console-owner::before{content:'';width:8px;height:8px;border-radius:50%;background:#16a34a}
+.studio-console .console-content{padding:28px 32px 48px;max-width:1500px}
+.studio-console .console-page-heading{margin-bottom:22px}
+.studio-console .console-page-heading h1{font-size:30px;font-weight:750;color:#0d1e38}
+.studio-console .console-page-heading .eyebrow{color:#1d4ed8;letter-spacing:.14em;font-size:10px;font-weight:800}
+.studio-console .panel{border:1px solid #dbe5f3;background:#fff;border-radius:16px;box-shadow:0 6px 20px #0d1e3808;padding:20px}
+.studio-console h2{font-size:18px;font-weight:700;color:#0d1e38}
+.studio-console .console-metrics .panel{position:relative;overflow:hidden;border-top:3px solid #1d4ed8}
+.studio-console .console-metrics .panel:nth-child(2){border-top-color:#0f766e}
+.studio-console .console-metrics .panel:nth-child(3){border-top-color:#e8a44e}
+.studio-console .console-metrics .panel:nth-child(4){border-top-color:#7c3aed}
+.studio-console .console-metrics strong{font-size:30px;color:#0d1e38;font-weight:800}
+.studio-console .console-metrics small{color:#1d4ed8;font-weight:700}
+.studio-console .console-quick-actions a{border:1px solid #dbe5f3;border-radius:12px;padding:14px 16px;transition:border-color .2s,transform .2s}
+.studio-console .console-quick-actions a:hover{border-color:#1d4ed8;transform:translateY(-1px)}
+.studio-console .console-health>div,.studio-console .console-activity{border-color:#e8eff9}
+.studio-console .console-table-wrap{border:1px solid #dbe5f3;border-radius:14px;background:#fff;box-shadow:0 6px 20px #0d1e3808}
+.studio-console .console-table th{background:#eef4fc;color:#4a6280;text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.studio-console .console-table tbody tr:hover{background:#f7faff}
+.studio-console .console-badge.live{background:#e7f7ee;color:#166534}
+.studio-console .console-badge.draft{background:#fff4e0;color:#9a5b12}
+.studio-console .console-search{border:1px solid #dbe5f3;border-radius:12px;background:#fff;box-shadow:0 4px 14px #0d1e3806}
+.studio-console .console-record img,.studio-console .console-placeholder{border-radius:10px}
+.studio-console .admin-chart-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:8px}
+.studio-console .admin-chart-head h2{margin-top:4px}
+.studio-console .admin-chart-total{font-size:26px;color:#0d1e38;font-weight:800}
+.studio-console .admin-chart-total span{font-size:12px;color:#64748b;font-weight:600}
+.studio-console .admin-chart-svg{width:100%;height:auto;display:block;max-height:230px}
+.studio-console .admin-chart-empty{padding:34px 12px;text-align:center;color:#64748b;background:#f7faff;border-radius:12px;font-size:13px}
+.studio-console .admin-chart-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.studio-console .admin-chart-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #dbe5f3;background:#f7faff;border-radius:999px;padding:5px 11px;font-size:11px;color:#4a6280;text-transform:capitalize}
+.studio-console .admin-chart-pill i{width:8px;height:8px;border-radius:50%;background:#1d4ed8}
+.studio-console .admin-chart-pill:nth-child(2) i{background:#0f766e}
+.studio-console .admin-chart-pill:nth-child(3) i{background:#e8a44e}
+.studio-console .admin-chart-pill:nth-child(4) i{background:#7c3aed}
+@media(max-width:900px){
+ .studio-console{grid-template-columns:1fr}
+ .studio-console .console-sidebar{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+ .studio-console .console-sidebar nav{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+ .studio-console .console-sidebar nav>a{padding:8px 10px;font-size:12px}
+ .studio-console .console-nav-label{display:none}
+ .studio-console .console-content{padding:20px 16px 36px}
+ .studio-console .console-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Real discount badge on product imagery */
+.discount-badge{position:absolute;left:10px;top:10px;z-index:3;display:inline-flex;align-items:center;min-height:26px;padding:4px 10px;border-radius:8px;background:#c2410c;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;box-shadow:0 4px 12px #0003;pointer-events:none}
+.discount-badge.inline{position:static;display:inline-flex;margin-left:8px;min-height:24px;padding:3px 9px;border-radius:7px;box-shadow:none;vertical-align:middle}
+@media(max-width:650px){.discount-badge{left:7px;top:7px;font-size:10px;padding:3px 8px}}
+.card-img{position:relative}

@@ -34,12 +34,16 @@ function chethuEntry(item:ChethuProduct,file:string,index:number):Entry|null{
  if(item.image&&!item.image.startsWith('/')&&!item.image.startsWith('http'))image='/'+item.image;
  if(fileSlug==='chethu-mugs'){
   const extension=new URL(item.image).pathname.split('.').at(-1)?.toLowerCase()==='jpg'?'jpg':'png';
-  image=`/product-photos/chethu-mugs/${slug}.${extension}`;
+  const candidates=[extension,...['webp','png','jpg'].filter(candidate=>candidate!==extension)];
+  image=candidates.map(candidate=>`/product-photos/chethu-mugs/${slug}.${candidate}`)
+   .find(candidate=>existsSync(join(process.cwd(),'public',candidate)))||`/product-photos/chethu-mugs/${slug}.${extension}`;
  }else if(image?.startsWith('http')){
   const extension=new URL(image).pathname.split('.').at(-1)?.toLowerCase();
   const ext=extension&&['jpg','jpeg','png','webp'].includes(extension)?(extension==='jpeg'?'jpg':extension):'png';
-  const local=`/product-photos/chethu/${folder}/${slug}.${ext}`;
-  if(existsSync(join(process.cwd(),'public',local)))image=local;
+  const candidates=[ext,...['webp','png','jpg'].filter(candidate=>candidate!==ext)];
+  const local=candidates.map(candidate=>`/product-photos/chethu/${folder}/${slug}.${candidate}`)
+   .find(candidate=>existsSync(join(process.cwd(),'public',candidate)));
+  if(local)image=local;
  }
  const prefix=fileSlug==='chethu-mugs'?'nck-mug':('nck-'+folder.replace(/[^a-z0-9]+/gi,'-').toLowerCase());
  const id=prefix+'-'+slug;

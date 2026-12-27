@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "06oz-white-coral-mug",
+    "name": "Personalized 6oz Ceramic Mug | Custom Photo Tea Mug",
+    "price": 30000,
+    "image": "https://cdn2.clevup.in/64506/CoralMug06ozPersonalizedPhotoPrintingCeramicMug-1784987111774.png?format=webp",
+    "category": "Mugs",
+    "description": "Personalised 6oz white ceramic mug printed with your photo, name or message. Ideal for tea, return gifts and special occasions.",
+    "sku": "SKU-14882",
+    "availability": "InStock",
+    "sourceUrl": "https://www.myalbumzone.com/products/06oz-white-coral-mug-regular-price"
+  },
+  {
+    "slug": "personalized-magic-mug",
+    "name": "Magic Mug / Color Changing Mug",
+    "price": 50000,
+    "image": "https://cdn2.clevup.in/64506/MagicMugNormalHandlePersonalizedHeatRevealCeramicPhotoMug-1783248100329.png?format=webp",
+    "category": "Mugs",
+    "description": "Heat-reveal colour-changing ceramic mug that shows your personal photo or message when a hot drink is poured in.",
+    "sku": "SKU-14742",
+    "availability": "InStock",
+    "sourceUrl": "https://www.myalbumzone.com/products/personalized-magic-mug"
+  },
+  {
+    "slug": "personalized-magic-mug-heart-handle",
+    "name": "Magic Mug with Heart Handle",
+    "price": 60000,
+    "image": "https://cdn2.clevup.in/64506/MagicMugHeartHandlePersonalizedPhotoPrintingColorChangingCeramicMug-1783522854148.png?format=webp",
+    "category": "Mugs",
+    "description": "Colour-changing magic mug with a heart-shaped handle, personalised with your favourite photo or message.",
+    "sku": "SKU-14816",
+    "availability": "OutOfStock",
+    "sourceUrl": "https://www.myalbumzone.com/products/personalized-magic-mug-heart-handle"
+  },
+  {
+    "slug": "personalised-camera-acrylic-frame-single-led",
+    "name": "Personalised Camera LED 3D Acrylic Frame | Custom Photo Table Light Gift",
+    "price": 90000,
+    "image": "https://cdn2.clevup.in/64506/SKU-11975_0-1750172417114-1750172568501.jpg?format=webp",
+    "category": "Custom Led Lamps",
+    "description": "Camera-shaped LED 3D acrylic illusion frame with your personal photo, a custom table light gift for photographers and special occasions.",
+    "sku": "SKU-11975",
+    "availability": "InStock",
+    "sourceUrl": "https://www.myalbumzone.com/products/personalised-camera-acrylic-frame-single-led-regular-price"
+  },
+  {
+    "slug": "round-circle-sublimation-acrylic-led-table-frame",
+    "name": "Round / Circle - Sublimation Acrylic LED Table Frame",
+    "price": 90000,
+    "image": "https://cdn2.clevup.in/64506/SKU-11982_0-1750226501100.jpg?format=webp",
+    "category": "Custom Led Lamps",
+    "description": "Round acrylic LED table frame personalised with your photo for a glowing keepsake on desks and bedside tables.",
+    "sku": "SKU-11982",
+    "availability": "InStock",
+    "sourceUrl": "https://www.myalbumzone.com/products/round-circle-sublimation-acrylic-led-table-frame-regular-price"
+  },
+  {
+    "slug": "personalized-photo-printed-led-rotating-lamp",
+    "name": "Personalized Photo Printed LED Rotating Lamp | Custom Spinning Photo Gift with Light",
+    "price": 120000,
+    "image": "https://cdn2.clevup.in/64506/1680336117481_8.jpeg?format=webp",
+    "category": "Custom Led Lamps",
+    "description": "Smooth-spinning LED rotating lamp printed with your favourite photo and lit with a warm glow.",
+    "sku": "SKU-11062",
+    "availability": "InStock",
+    "sourceUrl": "https://www.myalbumzone.com/products/personalized-photo-printed-led-rotating-lamp"
+  },
+  {
+    "slug": "personalized-photo-printed-led-frame-16091",
+    "name": "Personalized Photo Printed LED Rotating Lamp | Custom Spinning Photo Gift with Light",
+    "price": 90000,
+    "image": "https://cdn2.clevup.in/64506/SKU-9281_0-1742646108084.heic?format=webp",
+    "category": "Custom Led Lamps",
+    "description": "Personalised photo-printed LED spinning lamp, a glowing custom table keepsake for birthdays and celebrations.",
+    "sku": "SKU-11104",
+    "availability": "InStock",
+    "sourceUrl": "https://www.myalbumzone.com/products/personalized-photo-printed-led-frame-16091"
+  }
+]
