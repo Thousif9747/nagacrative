@@ -10,7 +10,7 @@ const defaultPackages:BirthdayPackage[]=[
  {name:'Birthday Celebration – Essential',price:20000,badge:'₹20,000 package',includes:['Birthday decoration','12x18 photo frame free','1 video editing free','Full photoshoot','25 seat albums']},
  {name:'Birthday Celebration – Grand',price:35000,badge:'Most popular',includes:['Birthday decoration','16x24 photo frame free','1 video editing free','Full photoshoot','45 seat album']},
 ];
-const defaultGallery=['/studio/birthday.jpg','/studio/event.jpg','/studio/cake.jpg','/studio/child.jpg','/studio/event-banner.jpg','/studio/engagement.jpg'];
+const defaultGallery=Array.from({length:33},(_,index)=>'/studio/birthday-decor/birthday-'+String(index+1).padStart(2,'0')+'.jpg');
 
 export function BirthdayCelebration({entry,phone}:{entry?:Entry;phone?:string}){
  const data=entry?.data||{};
