@@ -1,5 +1,6 @@
-import Link from 'next/link';
-import {PartyPopper,Sparkles,Check,ArrowUpRight} from 'lucide-react';
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {PartyPopper,Sparkles,Check,ArrowUpRight,ChevronLeft,ChevronRight,Pause,Play} from 'lucide-react';
 import type {Entry} from '../lib/catalog';
 import {money} from '../lib/catalog';
 import {studioContact,whatsappLink} from '../lib/contact';
@@ -11,6 +12,40 @@ const defaultPackages:BirthdayPackage[]=[
  {name:'Birthday Celebration – Grand',price:35000,badge:'Most popular',includes:['Birthday decoration','16x24 photo frame free','1 video editing free','Full photoshoot','45 seat album']},
 ];
 const defaultGallery=Array.from({length:33},(_,index)=>'/studio/birthday-decor/birthday-'+String(index+1).padStart(2,'0')+'.jpg');
+
+function BirthdayCarousel({images}:{images:string[]}){
+ const track=useRef<HTMLDivElement>(null);
+ const [current,setCurrent]=useState(0);
+ const [paused,setPaused]=useState(false);
+ const count=images.length;
+ const go=(index:number)=>{
+  const next=(index+count)%count;
+  setCurrent(next);
+  const node=track.current;
+  const slide=node?.children[next] as HTMLElement|undefined;
+  if(node&&slide)node.scrollTo({left:slide.offsetLeft-node.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+ };
+ useEffect(()=>{
+  if(paused||count<2||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const timer=window.setInterval(()=>go(current+1),4200);
+  return ()=>window.clearInterval(timer);
+ },[current,paused,count]);
+ const onScroll=()=>{
+  const node=track.current;
+  if(!node||node.scrollWidth<=node.clientWidth)return;
+  const index=Math.round(node.scrollLeft/node.clientWidth);
+  if(index!==current&&index>=0&&index<count)setCurrent(index);
+ };
+ return <div className="birthday-carousel" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)}>
+  <div className="birthday-carousel-track" ref={track} onScroll={onScroll}>{images.map((image,index)=><div className="birthday-photo" key={image+index}><img src={image} alt={'Birthday decoration setup '+(index+1)} loading={index<2?'eager':'lazy'}/></div>)}</div>
+  <div className="birthday-carousel-controls">
+   <button type="button" className="birthday-arrow" aria-label="Previous birthday photo" onClick={()=>go(current-1)}><ChevronLeft size={18}/></button>
+   <span className="birthday-count">{current+1} / {count}</span>
+   <button type="button" className="birthday-arrow" aria-label="Next birthday photo" onClick={()=>go(current+1)}><ChevronRight size={18}/></button>
+   <button type="button" className="birthday-arrow" aria-label={paused?'Play slideshow':'Pause slideshow'} onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button>
+  </div>
+ </div>;
+}
 
 export function BirthdayCelebration({entry,phone}:{entry?:Entry;phone?:string}){
  const data=entry?.data||{};
@@ -39,6 +74,6 @@ export function BirthdayCelebration({entry,phone}:{entry?:Entry;phone?:string}){
     <a className="button compact" href={whatsappLink(contact,'Hello NCK Creative Studio, I would like to book the '+pkg.name+' ('+(price?money(price):'custom quote')+').')} target="_blank" rel="noopener noreferrer">Book this package</a>
    </article>;
   })}</div>
-  <div className="birthday-gallery" aria-label="Birthday decoration gallery">{gallery.map((image,index)=><div className="birthday-photo" key={image+index}><img src={image} alt={'Birthday decoration setup '+(index+1)} loading="lazy"/></div>)}</div>
+  <BirthdayCarousel images={gallery}/>
  </section>;
 }

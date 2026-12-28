@@ -603,11 +603,16 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .birthday-package li svg{flex:0 0 13px;margin-top:2px;color:#16a34a}
 .birthday-package .button{align-self:flex-start;background:#0d1e38;color:#fff;border-color:#0d1e38;padding:7px 12px;font-size:12px}
 .birthday-package.featured .button{background:#c2410c;border-color:#c2410c}
-.birthday-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
-.birthday-photo{border-radius:9px;overflow:hidden;aspect-ratio:4/3;background:#1b355c;border:1px solid #ffffff22}
-.birthday-photo img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.birthday-photo:hover img{transform:scale(1.05)}
-@media(max-width:650px){.birthday-section{padding:16px 13px;border-radius:13px}.birthday-gallery{grid-template-columns:repeat(3,1fr)}}
+.birthday-carousel{position:relative}
+.birthday-carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-inline:contain;border-radius:12px}
+.birthday-carousel-track::-webkit-scrollbar{display:none}
+.birthday-photo{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-height:340px;background:#1b355c;border:1px solid #ffffff22}
+.birthday-photo img{width:100%;height:100%;object-fit:cover}
+.birthday-carousel-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+.birthday-arrow{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #ffffff55;background:#0d1e38b0;color:#fff;cursor:pointer;transition:background .2s}
+.birthday-arrow:hover{background:#fbbf24;color:#0d1e38;border-color:#fbbf24}
+.birthday-count{font-size:11px;font-weight:700;color:#e8f1ff;min-width:52px;text-align:center}
+@media(max-width:650px){.birthday-section{padding:16px 13px;border-radius:13px}.birthday-photo{aspect-ratio:4/3}}
 
 /* Admin birthday package editor */
 .admin-birthday-packages{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:14px}
