@@ -622,3 +622,17 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 /* Hide carousel scrollbar; arrows and swipe remain available */
 .cards.scroll-track{scrollbar-width:none}
 .cards.scroll-track::-webkit-scrollbar{display:none}
+
+.birthday-view-all{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid #ffffff55;background:#ffffff1a;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.birthday-view-all:hover{background:#fbbf24;color:#0d1e38;border-color:#fbbf24}
+.birthday-all-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.birthday-all-thumb{padding:0;border:1px solid #ffffff22;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#1b355c;cursor:pointer;transition:transform .2s,border-color .2s}
+.birthday-all-thumb:hover{transform:translateY(-2px);border-color:#fbbf24}
+.birthday-all-thumb img{width:100%;height:100%;object-fit:cover}
+.birthday-lightbox{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:24px;background:#04101feb}
+.birthday-lightbox>img{max-width:min(92vw,1000px);max-height:84dvh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px #000a}
+.birthday-lightbox-close{position:absolute;top:16px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff55;background:#0d1e38b0;color:#fff;display:grid;place-items:center;cursor:pointer}
+.birthday-lightbox-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#0d1e38b0;color:#fff;display:grid;place-items:center;cursor:pointer}
+.birthday-lightbox-arrow.prev{left:14px}.birthday-lightbox-arrow.next{right:14px}
+.birthday-lightbox-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#e8f1ff;font-size:12px;font-weight:700}
+@media(max-width:650px){.birthday-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.birthday-carousel-controls{flex-wrap:wrap}}

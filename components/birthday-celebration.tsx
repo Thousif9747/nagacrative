@@ -1,9 +1,10 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
-import {PartyPopper,Sparkles,Check,ArrowUpRight,ChevronLeft,ChevronRight,Pause,Play} from 'lucide-react';
+import {PartyPopper,Sparkles,Check,ArrowUpRight,ChevronLeft,ChevronRight,Pause,Play,Grid2X2,X} from 'lucide-react';
 import type {Entry} from '../lib/catalog';
-import {money} from '../lib/catalog';
 import {studioContact,whatsappLink} from '../lib/contact';
+
+const money=(paise:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:paise%100?2:0}).format(paise/100);
 
 export type BirthdayPackage={name:string;price:number;badge?:string;includes:string[]};
 
@@ -17,6 +18,8 @@ function BirthdayCarousel({images}:{images:string[]}){
  const track=useRef<HTMLDivElement>(null);
  const [current,setCurrent]=useState(0);
  const [paused,setPaused]=useState(false);
+ const [showAll,setShowAll]=useState(false);
+ const [lightbox,setLightbox]=useState<number|null>(null);
  const count=images.length;
  const go=(index:number)=>{
   const next=(index+count)%count;
@@ -26,10 +29,20 @@ function BirthdayCarousel({images}:{images:string[]}){
   if(node&&slide)node.scrollTo({left:slide.offsetLeft-node.offsetLeft,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
  };
  useEffect(()=>{
-  if(paused||count<2||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(paused||showAll||lightbox!==null||count<2||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const timer=window.setInterval(()=>go(current+1),4200);
   return ()=>window.clearInterval(timer);
- },[current,paused,count]);
+ },[current,paused,showAll,lightbox,count]);
+ useEffect(()=>{
+  if(lightbox===null)return;
+  const onKey=(event:KeyboardEvent)=>{
+   if(event.key==='Escape')setLightbox(null);
+   else if(event.key==='ArrowRight')setLightbox(i=>i===null?null:(i+1)%count);
+   else if(event.key==='ArrowLeft')setLightbox(i=>i===null?null:(i-1+count)%count);
+  };
+  window.addEventListener('keydown',onKey);
+  return ()=>window.removeEventListener('keydown',onKey);
+ },[lightbox,count]);
  const onScroll=()=>{
   const node=track.current;
   if(!node||node.scrollWidth<=node.clientWidth)return;
@@ -43,7 +56,16 @@ function BirthdayCarousel({images}:{images:string[]}){
    <span className="birthday-count">{current+1} / {count}</span>
    <button type="button" className="birthday-arrow" aria-label="Next birthday photo" onClick={()=>go(current+1)}><ChevronRight size={18}/></button>
    <button type="button" className="birthday-arrow" aria-label={paused?'Play slideshow':'Pause slideshow'} onClick={()=>setPaused(value=>!value)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button>
+   <button type="button" className="birthday-view-all" aria-expanded={showAll} onClick={()=>setShowAll(value=>!value)}><Grid2X2 size={15}/>{showAll?'Hide all photos':'View all '+count+' photos'}</button>
   </div>
+  {showAll&&<div className="birthday-all-grid">{images.map((image,index)=><button type="button" className="birthday-all-thumb" key={image+index} onClick={()=>setLightbox(index)} aria-label={'Enlarge birthday photo '+(index+1)}><img src={image} alt={'Birthday decoration '+(index+1)} loading="lazy"/></button>)}</div>}
+  {lightbox!==null&&<div className="birthday-lightbox" role="dialog" aria-modal="true" aria-label="Birthday decoration photo" onClick={()=>setLightbox(null)}>
+   <button type="button" className="birthday-lightbox-close" aria-label="Close photo" onClick={()=>setLightbox(null)}><X size={22}/></button>
+   <button type="button" className="birthday-lightbox-arrow prev" aria-label="Previous photo" onClick={event=>{event.stopPropagation();setLightbox((lightbox-1+count)%count)}}><ChevronLeft size={24}/></button>
+   <img src={images[lightbox]} alt={'Birthday decoration '+(lightbox+1)} onClick={event=>event.stopPropagation()}/>
+   <button type="button" className="birthday-lightbox-arrow next" aria-label="Next photo" onClick={event=>{event.stopPropagation();setLightbox((lightbox+1)%count)}}><ChevronRight size={24}/></button>
+   <span className="birthday-lightbox-count">{lightbox+1} / {count}</span>
+  </div>}
  </div>;
 }
 
