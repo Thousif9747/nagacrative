@@ -508,6 +508,9 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .admin-upload-zone small{font-size:12px;color:var(--muted)}
 .admin-upload-zone input[type=file]{justify-self:center;margin-top:6px}
 .admin-gallery-picker{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
+.admin-gallery-item{position:relative;width:104px}
+.admin-gallery-delete{position:absolute;top:-7px;right:-7px;z-index:2;width:24px;height:24px;padding:0;border:2px solid #fff;border-radius:50%;background:#c2410c;color:#fff;font-size:16px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0003}
+.admin-gallery-delete:hover{background:#9a3412}
 .admin-gallery-thumb{position:relative;width:104px;padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer}
 .admin-gallery-thumb.active{border-color:#1d4ed8;box-shadow:0 0 0 2px #1d4ed833}
 .admin-gallery-thumb img{width:100%;height:84px;object-fit:contain;background:#f7faff}
