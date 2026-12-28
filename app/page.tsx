@@ -13,6 +13,7 @@ import {HomeOffers} from '../components/home-offers';
 import {StoryJourney} from '../components/story-journey';
 import {StudioLookbook} from '../components/studio-lookbook';
 import {BirthdayCelebration} from '../components/birthday-celebration';
+import {ServiceRequestForm} from '../components/service-request-form';
 import type {Entry} from '../lib/catalog';
 import {studioContact,whatsappLink} from '../lib/contact';
 import {OptimizedImage} from '../components/optimized-image';
@@ -144,6 +145,7 @@ export default async function Home(){
     </Link>)}</div>
   </section>
   <section className="home-section studio-gift-categories"><Heading title="Find a gift that feels like them" href="/gifts" label="Shop all gifts"/><nav className="studio-category-grid" aria-label="Gift categories">{collections.slice(0,8).map(({category,products})=><Link className="studio-category" key={category} href={'/gifts?category='+encodeURIComponent(category)}><img src={products[0].image} alt="" width={120} height={84} loading="lazy" decoding="async"/><span>{category}</span></Link>)}</nav></section>
+  <ServiceRequestForm equipment={entries.filter(e=>e.kind==='equipment'&&e.published).map(e=>({id:e.id,title:e.title,dailyRate:Number(e.data.dailyRate||0)}))}/>
   {adPlacement('middle')}
   <StoryJourney/>
   <BirthdayCelebration entry={entries.find(entry=>entry.kind==='birthday'&&entry.published)} phone={phone}/>

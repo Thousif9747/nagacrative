@@ -637,3 +637,22 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .birthday-lightbox-arrow.prev{left:14px}.birthday-lightbox-arrow.next{right:14px}
 .birthday-lightbox-count{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#e8f1ff;font-size:12px;font-weight:700}
 @media(max-width:650px){.birthday-all-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.birthday-carousel-controls{flex-wrap:wrap}}
+
+/* Unified service / camera rental request form */
+.service-request-panel{margin:32px 0;max-width:820px;padding:26px}
+.service-request-panel .eyebrow{display:block;color:#c2410c;font-size:10px;font-weight:800;letter-spacing:.14em;margin-bottom:8px}
+.service-request-panel h2{font-family:Inter,Arial,sans-serif;font-size:24px;margin-bottom:6px}
+.service-request-panel>p{font-size:13px;margin-bottom:18px}
+.service-price-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:#f2f7ff;border:1px solid #cfe0f8;font-size:12px;color:#0d1e38}
+.service-price-box strong{font-size:16px}
+.service-price-box b{margin-left:auto;font-size:15px;color:#c2410c}
+.service-discount{padding:4px 10px;border-radius:999px;background:#e2e8f0;color:#475569;font-weight:700}
+.service-discount.active{background:#dcfce7;color:#166534}
+.service-aadhaar{border:2px dashed #8aa6cc;border-radius:12px;padding:14px;background:#f2f7ff;cursor:pointer}
+.service-aadhaar>span{font-size:13px;font-weight:700}
+.service-aadhaar input{margin-top:8px}
+.service-privacy{display:flex;align-items:center;gap:7px;font-size:12px;color:#166534;margin:0}
+.service-request-success{display:grid;justify-items:center;gap:10px;text-align:center;padding:40px 20px;color:#166534}
+.service-request-success h2{color:#0d1e38}
+.console-table td small{display:block;font-size:11px;color:#64748b;margin-top:3px;white-space:normal}
+@media(max-width:650px){.service-request-panel{padding:18px 14px}}

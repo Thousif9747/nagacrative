@@ -4,7 +4,8 @@ import {revalidatePath} from 'next/cache';
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 import {personalisationSchema,imagePath} from '../../lib/personalisation';
-import {requireStudioOwner} from '../../lib/studio-auth';
+import {requireStudioOwner,requireAdminCsrf} from '../../lib/studio-auth';
+import {requireStudioSql} from '../../lib/studio-data';
 import {studioData} from '../../lib/studio-data';
 import {uploadStudioMedia} from '../../lib/studio-media';
 
@@ -71,6 +72,16 @@ export async function saveStudioRecord(_previous:{error:string}|null,form:FormDa
   return {error:'Could not save: '+message.slice(0,180)};
  }
  revalidatePath('/','layout');redirect('/admin?module='+kind+'&message=Saved');
+}
+export async function setServiceRequestStatus(form:FormData){
+ const owner=await requireStudioOwner();
+ await requireAdminCsrf(String(form.get('csrf')||''));
+ const id=String(form.get('id')||''),status=String(form.get('status')||'');
+ if(!/^[0-9a-f-]{36}$/i.test(id)||!['approved','rejected','pending'].includes(status))return;
+ const sql=await requireStudioSql();
+ await sql`update studio_service_requests set status=${status},reviewed_at=now() where id=${id}`;
+ await studioData.audit(owner.email,'service request '+status,id);
+ redirect('/admin?module=service-request&message='+encodeURIComponent('Service request '+status));
 }
 export async function setStudioPublication(form:FormData){
  const owner=await requireStudioOwner();
