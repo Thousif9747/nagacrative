@@ -606,13 +606,14 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .birthday-carousel{position:relative}
 .birthday-carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-inline:contain;border-radius:12px}
 .birthday-carousel-track::-webkit-scrollbar{display:none}
-.birthday-photo{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:12px;overflow:hidden;aspect-ratio:16/9;max-height:340px;background:#1b355c;border:1px solid #ffffff22}
-.birthday-photo img{width:100%;height:100%;object-fit:cover}
+.birthday-carousel-track{align-items:center}
+.birthday-photo{flex:0 0 100%;width:100%;scroll-snap-align:start;border-radius:12px;overflow:hidden;display:grid;place-items:center;min-height:260px;max-height:520px;background:#0b1a33;border:1px solid #ffffff22}
+.birthday-photo img{width:100%;height:auto;max-height:520px;object-fit:contain}
 .birthday-carousel-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
 .birthday-arrow{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #ffffff55;background:#0d1e38b0;color:#fff;cursor:pointer;transition:background .2s}
 .birthday-arrow:hover{background:#fbbf24;color:#0d1e38;border-color:#fbbf24}
 .birthday-count{font-size:11px;font-weight:700;color:#e8f1ff;min-width:52px;text-align:center}
-@media(max-width:650px){.birthday-section{padding:16px 13px;border-radius:13px}.birthday-photo{aspect-ratio:4/3}}
+@media(max-width:650px){.birthday-section{padding:16px 13px;border-radius:13px}.birthday-photo{min-height:220px;max-height:430px}.birthday-photo img{max-height:430px}}
 
 /* Admin birthday package editor */
 .admin-birthday-packages{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:14px}
