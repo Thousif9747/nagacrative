@@ -132,7 +132,6 @@ export default async function Home(){
    ]}/>
   <div className="trust-strip"><span>✓ Made personal in Malur</span><span>✓ Proof approved before printing</span><span>✓ Ask us about studio pickup</span><span>✓ Gifts, photography &amp; design</span></div><div className="studio-ribbon"><span>Made for gifting</span><span>Designed around you</span><span>Captured with care</span><span>Meet your local creative studio ↗</span></div>
   {adPlacement('top')}
-  <BirthdayCelebration entry={entries.find(entry=>entry.kind==='birthday'&&entry.published)} phone={phone}/>
   <section id="quick-shop" className="home-section quick-shop"><Heading title="Quick Shop" description="Personalised keepsakes from across the studio, ready to make yours." href="/gifts" label="Browse all products"/><Cards type="product" entries={quickShop} grid/></section>
   <StudioCarousel slides={carouselSlides}/>
   <GiftFinder products={collections.map(({category,products})=>({title:products[0].title,slug:products[0].slug,image:products[0].image,price:products[0].price||0,category}))}/><ServicePlanner phone={phone}/>
@@ -147,6 +146,7 @@ export default async function Home(){
   <section className="home-section studio-gift-categories"><Heading title="Find a gift that feels like them" href="/gifts" label="Shop all gifts"/><nav className="studio-category-grid" aria-label="Gift categories">{collections.slice(0,8).map(({category,products})=><Link className="studio-category" key={category} href={'/gifts?category='+encodeURIComponent(category)}><img src={products[0].image} alt="" width={120} height={84} loading="lazy" decoding="async"/><span>{category}</span></Link>)}</nav></section>
   {adPlacement('middle')}
   <StoryJourney/>
+  <BirthdayCelebration entry={entries.find(entry=>entry.kind==='birthday'&&entry.published)} phone={phone}/>
   <StudioLookbook/>
   <section className="home-section"><Heading title="Photography Inspiration" description="Explore styles for weddings, celebrations and family portraits." href="/portfolio" label="View gallery"/><Cards type="portfolio" entries={entries.filter(e=>e.kind==='portfolio')} scrollLabel="Photography inspiration"/></section>
   <section id="service-specialties" className="home-section studio-specialties">
