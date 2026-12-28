@@ -12,6 +12,7 @@ import {CategoryRail} from '../components/category-rail';
 import {HomeOffers} from '../components/home-offers';
 import {StoryJourney} from '../components/story-journey';
 import {StudioLookbook} from '../components/studio-lookbook';
+import {BirthdayCelebration} from '../components/birthday-celebration';
 import type {Entry} from '../lib/catalog';
 import {studioContact,whatsappLink} from '../lib/contact';
 import {OptimizedImage} from '../components/optimized-image';
@@ -131,6 +132,7 @@ export default async function Home(){
    ]}/>
   <div className="trust-strip"><span>✓ Made personal in Malur</span><span>✓ Proof approved before printing</span><span>✓ Ask us about studio pickup</span><span>✓ Gifts, photography &amp; design</span></div><div className="studio-ribbon"><span>Made for gifting</span><span>Designed around you</span><span>Captured with care</span><span>Meet your local creative studio ↗</span></div>
   {adPlacement('top')}
+  <BirthdayCelebration entry={entries.find(entry=>entry.kind==='birthday'&&entry.published)} phone={phone}/>
   <section id="quick-shop" className="home-section quick-shop"><Heading title="Quick Shop" description="Personalised keepsakes from across the studio, ready to make yours." href="/gifts" label="Browse all products"/><Cards type="product" entries={quickShop} grid/></section>
   <StudioCarousel slides={carouselSlides}/>
   <GiftFinder products={collections.map(({category,products})=>({title:products[0].title,slug:products[0].slug,image:products[0].image,price:products[0].price||0,category}))}/><ServicePlanner phone={phone}/>

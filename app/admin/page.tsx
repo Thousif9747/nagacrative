@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
 import {connection} from 'next/server';
-import {Camera,LayoutDashboard,Package,FolderTree,Megaphone,Image,Settings,ArrowUpRight,Plus,Search,LogOut,Palette,Aperture} from 'lucide-react';
+import {Camera,LayoutDashboard,Package,FolderTree,Megaphone,Image,Settings,ArrowUpRight,Plus,Search,LogOut,Palette,Aperture,PartyPopper} from 'lucide-react';
 import {adminCsrfToken,studioAuthConfigured,studioOwner} from '../../lib/studio-auth';
 import {requireStudioSql,studioData} from '../../lib/studio-data';
 import {AdminEditor} from '../../components/admin-editor';
@@ -10,7 +10,7 @@ import {setStudioPublication} from './studio-actions';
 import type {Entry} from '../../lib/catalog';
 export const dynamic='force-dynamic';
 export const metadata={title:'NCK Studio Console',robots:{index:false,follow:false}};
-const modules=[['product','Products',Package],['category','Categories',FolderTree],['photo','Photography',Camera],['design','Graphic design',Palette],['equipment','Camera rentals',Aperture],['advertisement','Advertisements',Megaphone],['hero','Hero slider',Image],['portfolio','Portfolio',Image],['page','Pages & policies',Image],['faq','FAQs',Image],['testimonial','Testimonials',Image],['occasion','Occasions',FolderTree],['settings','Studio settings',Settings]] as const;
+const modules=[['product','Products',Package],['birthday','Birthday packages',PartyPopper],['category','Categories',FolderTree],['photo','Photography',Camera],['design','Graphic design',Palette],['equipment','Camera rentals',Aperture],['advertisement','Advertisements',Megaphone],['hero','Hero slider',Image],['portfolio','Portfolio',Image],['page','Pages & policies',Image],['faq','FAQs',Image],['testimonial','Testimonials',Image],['occasion','Occasions',FolderTree],['settings','Studio settings',Settings]] as const;
 export default async function Admin({searchParams}:{searchParams:Promise<{module?:string;q?:string;page?:string;edit?:string;message?:string}>}){
  if(!studioAuthConfigured())redirect('/admin/login');
  await connection();

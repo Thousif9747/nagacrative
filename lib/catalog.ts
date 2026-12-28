@@ -93,5 +93,5 @@ export async function getCatalog(){
  return {entries:(data??[]) as Entry[],demo:false,failed:false,unconfigured:false};
 }
 export const money=(paise:number)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:paise%100?2:0}).format(paise/100);
-export const kinds=['settings','hero','navigation','section','division','category','collection','occasion','product','photo','package','portfolio','design','equipment','page','faq','testimonial','media'];
+export const kinds=['settings','hero','navigation','section','division','category','collection','occasion','product','photo','package','portfolio','design','equipment','birthday','page','faq','testimonial','media'];
 
