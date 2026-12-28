@@ -19,6 +19,7 @@ import {StudioCustomerAccount} from '../../components/studio-order-list';
 import {SavedDesigns} from '../../components/saved-designs';
 import {signIn,signUp,signOut,submitRequest} from '../actions';
 import {ServiceRequestForm} from '../../components/service-request-form';
+import {MessageCircle} from 'lucide-react';
 const siteUrl=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000';
 const routes:Record<string,[string,string,string]>={gifts:['product','Personalised Gifts Store','Unique, custom-made gifts for your loved ones.'],photography:['photo','Photography & Films','Wedding, family and event photography.'],packages:['package','Photography & Event Packages','Choose from curated packages for your special occasion.'],design:['design','Graphic Design & Printing','Creative designs for personal, business and event needs.'],rentals:['equipment','Camera & Equipment Rentals','Professional cameras and gear for shoots and projects.'],portfolio:['portfolio','Our Photography Portfolio','A closer look at the stories we capture.'],pages:['page','Studio information','']};
 export const dynamic='force-dynamic';
@@ -125,7 +126,7 @@ export default async function Page({params,searchParams}:Props){
  {referenceCatalogue&&shown.includes('product')&&<p className="notice">{productRows.length.toLocaleString('en-IN')} products</p>}
  {shown.map(type=>{
    const categoryGallery=route==='portfolio'&&query.category&&type==='portfolio'?(entries.find(e=>e.kind==='portfolio'&&e.data.category===query.category)?.data.gallery||[]):[];
-   if(categoryGallery.length)return <div className="category-gallery" key={type}>{categoryGallery.map((src:string,index:number)=><a className="category-gallery-item" key={src+index} href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={query.category+' photo '+(index+1)} loading="lazy"/></a>)}</div>;
+   if(categoryGallery.length){const shootLink=whatsappLink(whatsapp,'Hello NCK Creative Studio, I would like to enquire about '+query.category+' photography / shoot.');return <div key={type}><div className="shoot-gallery-head"><h2>{query.category} gallery</h2><a className="button compact shoot-whatsapp" href={shootLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} aria-hidden/>Contact us on WhatsApp</a></div><div className="category-gallery">{categoryGallery.map((src:string,index:number)=><a className="category-gallery-item" key={src+index} href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={query.category+' photo '+(index+1)} loading="lazy"/></a>)}</div><div className="shoot-gallery-foot"><a className="button shoot-whatsapp" href={shootLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} aria-hidden/>Enquire about {query.category} on WhatsApp</a></div></div>}
    return <Cards key={type} type={type} entries={type==='product'?productRows.slice((page-1)*24,page*24):sorted(type)}/>;
   })}{!shown.some(t=>filter(t).length)&&<p className="empty">{failed?'The catalogue is temporarily unavailable.':'No matching listings.'}</p>}
  {pageCount>1&&<nav className="actions notice" aria-label="Product pages">{page>1&&<Link className="button outline compact" href={pageLink(page-1)}>Previous</Link>}<span>Page {page} of {pageCount}</span>{page<pageCount&&<Link className="button outline compact" href={pageLink(page+1)}>Next</Link>}</nav>}
