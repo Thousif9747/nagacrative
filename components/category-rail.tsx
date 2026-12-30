@@ -23,7 +23,7 @@ export function CategoryRail({categories,label='Shop by category'}:{categories:C
    </div>
   </div>
   <div className="category-rail-track" ref={track}>
-   {categories.map(category=><Link className="category-chip" key={category.href} href={category.href}>
+   {categories.map(category=><Link className="category-chip" key={category.name+'|'+category.href} href={category.href}>
     <span className="category-chip-image">{category.image?<img src={category.image} alt="" loading="lazy" decoding="async"/>:<span aria-hidden="true">✦</span>}</span>
     <span className="category-chip-copy"><strong><ContentText fallback={tCategory(lang,category.name)} translations={category.translations}/></strong>{typeof category.count==='number'&&<small>{category.count} {category.count===1?'gift':'gifts'}</small>}</span>
    </Link>)}

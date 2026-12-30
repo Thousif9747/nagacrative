@@ -3,7 +3,7 @@ import {T} from './t';
 import {useLanguage} from './language-provider';
 import {useEffect,useRef,useState} from 'react';
 import type {PointerEvent} from 'react';
-import {Download,FlipHorizontal2,RotateCcw,Undo2,Redo2,AlignLeft,AlignCenter,AlignRight,ImagePlus,Type} from 'lucide-react';
+import {Download,FlipHorizontal2,RotateCcw,Undo2,Redo2,AlignLeft,AlignCenter,AlignRight,ImagePlus,Type,Sparkles} from 'lucide-react';
 import {ArtworkSurface,MockupArtwork} from './artwork-surface';
 import {draftTextLayers,viewSlots,renderProductPreview,renderFlatArtwork,canvasBlob,printBlob} from '../lib/artwork';
 import {blankSlot,defaultPhotoFilters,layouts,loadDraft,photoFilterCss,photoFilterPresets} from '../lib/design-draft';
@@ -216,19 +216,19 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
      {draft.slots.length>1&&<button className="button outline compact" type="button" onClick={swap}>Swap with next slot</button>}
     </div>
     <div className="editor-filters">
-     <strong>Photo filters</strong>
+     <div className="filter-header"><span><Sparkles size={15} aria-hidden/> Photo filters</span><button type="button" onClick={()=>update({filters:{...defaultPhotoFilters}})}>Reset</button></div>
      <div className="filter-presets" role="group" aria-label="Photo filter presets">{photoFilterPresets.map(preset=>{
       const current=slot.filters||defaultPhotoFilters;
-      const active=preset.name==='Original'?Object.entries(preset.filters).every(([key,value])=>current[key as keyof typeof defaultPhotoFilters]===value):Object.entries(preset.filters).every(([key,value])=>current[key as keyof typeof defaultPhotoFilters]===value);
-      return <button type="button" key={preset.name} className={'button outline compact'+(active?' active':'')} aria-pressed={active} onClick={()=>update({filters:{...preset.filters}})}>{preset.name}</button>;
+      const active=Object.entries(preset.filters).every(([key,value])=>current[key as keyof typeof defaultPhotoFilters]===value);
+      return <button type="button" key={preset.name} className={'filter-preset'+(active?' active':'')} aria-pressed={active} onClick={()=>update({filters:{...preset.filters}})}><span className={'filter-swatch swatch-'+preset.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')} style={{filter:photoFilterCss(preset.filters)}}/><span>{preset.name}</span></button>;
      })}</div>
-     <div className="design-adjust">
-      <label>Brightness<input type="range" min={50} max={150} value={(slot.filters||defaultPhotoFilters).brightness} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),brightness:+e.target.value}})}/></label>
-      <label>Contrast<input type="range" min={50} max={150} value={(slot.filters||defaultPhotoFilters).contrast} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),contrast:+e.target.value}})}/></label>
-      <label>Saturation<input type="range" min={0} max={200} value={(slot.filters||defaultPhotoFilters).saturate} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),saturate:+e.target.value}})}/></label>
-      <label>Warmth<input type="range" min={-100} max={100} value={(slot.filters||defaultPhotoFilters).warmth} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),warmth:+e.target.value}})}/></label>
+     <div className="filter-sliders">
+      {([['Brightness','brightness',50,150,'%'],['Contrast','contrast',50,150,'%'],['Saturation','saturate',0,200,'%'],['Warmth','warmth',-100,100,'']] as const).map(([label,key,min,max,suffix])=>{
+       const value=(slot.filters||defaultPhotoFilters)[key];
+       const pct=Math.round((value-min)/(max-min)*100);
+       return <label className="filter-slider" key={key}><span className="filter-slider-top"><span>{label}</span><output>{value>0&&key==='warmth'?'+':''}{value}{suffix}</output></span><input type="range" min={min} max={max} value={value} style={{'--pct':pct+'%'} as React.CSSProperties} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),[key]:+e.target.value}})}/></label>;
+      })}
      </div>
-     <button type="button" className="button outline compact" onClick={()=>update({filters:{...defaultPhotoFilters}})}>Reset filters</button>
     </div></details>
    </>}
   </>}
