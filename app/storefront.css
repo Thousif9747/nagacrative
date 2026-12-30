@@ -676,3 +676,17 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .detail-photo{position:relative;width:100%;aspect-ratio:4/3;max-height:420px;border-radius:var(--radius);overflow:hidden;background:var(--ivory);border:1px solid var(--line)}
 .detail-photo>img{object-fit:contain}
 @media(max-width:650px){.detail-photo{aspect-ratio:1/1;max-height:340px}}
+
+/* Customer photo filters */
+.editor-filters{display:grid;gap:10px;padding:8px 0 16px;border-top:1px solid var(--line);margin-top:6px}
+.editor-filters>strong{font-size:13px;color:var(--ink)}
+.filter-presets{display:flex;gap:6px;flex-wrap:wrap}
+.filter-presets .button.compact{min-height:34px;padding:5px 10px;font-size:12px}
+.filter-presets .button.active{background:#0d1e38;border-color:#0d1e38;color:#fff}
+.editor-filters .design-adjust{gap:10px}
+
+/* Mobile: keep the live product preview visible while adjusting zoom, position and filters */
+@media(max-width:900px){
+ .product-customizer[open]>.personalise-editor>.editor-toolbar{order:-2}
+ .product-customizer[open]>.personalise-editor>.design-preview{order:-1;position:sticky;top:72px;z-index:6;max-height:44dvh;overflow:auto;background:#fff;box-shadow:0 8px 24px #0d1e3822}
+}

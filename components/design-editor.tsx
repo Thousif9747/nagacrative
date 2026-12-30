@@ -6,7 +6,7 @@ import type {PointerEvent} from 'react';
 import {Download,FlipHorizontal2,RotateCcw,Undo2,Redo2,AlignLeft,AlignCenter,AlignRight,ImagePlus,Type} from 'lucide-react';
 import {ArtworkSurface,MockupArtwork} from './artwork-surface';
 import {draftTextLayers,viewSlots,renderProductPreview,renderFlatArtwork,canvasBlob,printBlob} from '../lib/artwork';
-import {blankSlot,layouts,loadDraft} from '../lib/design-draft';
+import {blankSlot,defaultPhotoFilters,layouts,loadDraft,photoFilterCss,photoFilterPresets} from '../lib/design-draft';
 import type {Draft,Slot,TextAlign,Layout} from '../lib/design-draft';
 import type {PrintView} from '../lib/personalisation';
 
@@ -65,7 +65,7 @@ function Photo({slot}:{slot:Slot}){
   return()=>URL.revokeObjectURL(next);
  },[slot.file]);
  const transform='translate('+slot.x+'%, '+slot.y+'%) scale('+slot.zoom+') scaleX('+(slot.flip?-1:1)+') rotate('+slot.rotation+'deg)';
- return url?<img src={url} alt="Your uploaded photograph" draggable={false} style={{transform}}/>:<span>Add a photo</span>;
+ return url?<img src={url} alt="Your uploaded photograph" draggable={false} style={{transform,filter:photoFilterCss(slot.filters)||undefined}}/>:<span>Add a photo</span>;
 }
 const clamp=(value:number,min:number,max:number)=>Math.min(max,Math.max(min,value));
 
@@ -214,6 +214,21 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
      <button className="button outline compact" type="button" onClick={()=>update({x:0,y:0})}><T k="editor.centre">Centre</T></button>
      <button className="button outline compact" type="button" onClick={()=>update({...blankSlot(),viewId:slot.viewId})}><T k="editor.remove">Remove photo</T></button>
      {draft.slots.length>1&&<button className="button outline compact" type="button" onClick={swap}>Swap with next slot</button>}
+    </div>
+    <div className="editor-filters">
+     <strong>Photo filters</strong>
+     <div className="filter-presets" role="group" aria-label="Photo filter presets">{photoFilterPresets.map(preset=>{
+      const current=slot.filters||defaultPhotoFilters;
+      const active=preset.name==='Original'?Object.entries(preset.filters).every(([key,value])=>current[key as keyof typeof defaultPhotoFilters]===value):Object.entries(preset.filters).every(([key,value])=>current[key as keyof typeof defaultPhotoFilters]===value);
+      return <button type="button" key={preset.name} className={'button outline compact'+(active?' active':'')} aria-pressed={active} onClick={()=>update({filters:{...preset.filters}})}>{preset.name}</button>;
+     })}</div>
+     <div className="design-adjust">
+      <label>Brightness<input type="range" min={50} max={150} value={(slot.filters||defaultPhotoFilters).brightness} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),brightness:+e.target.value}})}/></label>
+      <label>Contrast<input type="range" min={50} max={150} value={(slot.filters||defaultPhotoFilters).contrast} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),contrast:+e.target.value}})}/></label>
+      <label>Saturation<input type="range" min={0} max={200} value={(slot.filters||defaultPhotoFilters).saturate} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),saturate:+e.target.value}})}/></label>
+      <label>Warmth<input type="range" min={-100} max={100} value={(slot.filters||defaultPhotoFilters).warmth} onChange={e=>update({filters:{...(slot.filters||defaultPhotoFilters),warmth:+e.target.value}})}/></label>
+     </div>
+     <button type="button" className="button outline compact" onClick={()=>update({filters:{...defaultPhotoFilters}})}>Reset filters</button>
     </div></details>
    </>}
   </>}

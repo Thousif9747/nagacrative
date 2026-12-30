@@ -77,13 +77,13 @@ async function prepareOrder(lines:Line[]){
   if(!draft)throw Error('A gift design is missing. Reopen it in your bag.');
   const slots=[];
   for(const slot of draft.slots){
-   const {file,x,y,zoom,rotation,width,height,flip,viewId}=slot;
-   if(!file){slots.push({x,y,zoom,rotation,width,height,flip,viewId});continue;}
+   const {file,x,y,zoom,rotation,width,height,flip,viewId,filters}=slot;
+   if(!file){slots.push({x,y,zoom,rotation,width,height,flip,viewId,filters});continue;}
    const form=new FormData();
    form.set('file',file);
    const result=await uploadPhoto(form);
    if(result.error||!result.path)throw Error(result.error||'Photo upload failed.');
-   slots.push({path:result.path,x,y,zoom,rotation,width,height,flip,viewId});
+   slots.push({path:result.path,x,y,zoom,rotation,width,height,flip,viewId,filters});
   }
   return {...line,photo:slots.find(slot=>slot.path)?.path,design:{layout:draft.layout,variant:draft.variant,slots,message:draft.message,fontFamily:draft.fontFamily,fontSize:draft.fontSize,textColor:draft.textColor,textAlign:draft.textAlign,textRotation:draft.textRotation,textX:draft.textX,textY:draft.textY,template:draft.template,textLayers:draft.textLayers,personalisation:draft.personalisation}};
  }));
