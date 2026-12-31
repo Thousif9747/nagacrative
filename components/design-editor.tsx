@@ -215,6 +215,7 @@ export function DesignEditor({draft,change,image}:{draft:Draft;change:(draft:Dra
      <button className="button outline compact" type="button" onClick={()=>update({...blankSlot(),viewId:slot.viewId})}><T k="editor.remove">Remove photo</T></button>
      {draft.slots.length>1&&<button className="button outline compact" type="button" onClick={swap}>Swap with next slot</button>}
     </div>
+    <p className="editor-fit-hint">Photo cropped? Choose <strong>Fit photo</strong> to show the entire image, or <strong>{draft.layout==='mug'?'Cover whole mug':'Fill print area'}</strong> to crop to the shape.</p>
     <div className="editor-filters">
      <div className="filter-header"><span><Sparkles size={15} aria-hidden/> Photo filters</span><button type="button" onClick={()=>update({filters:{...defaultPhotoFilters}})}>Reset</button></div>
      <div className="filter-presets" role="group" aria-label="Photo filter presets">{photoFilterPresets.map(preset=>{

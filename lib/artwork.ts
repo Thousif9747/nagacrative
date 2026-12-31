@@ -1,5 +1,6 @@
 import type {Draft,Slot} from './design-draft';
 import {photoFilterCss} from './design-draft';
+import {heartCanvasPath} from './print-shape';
 import {fonts} from './personalisation';
 import type {TextLayer,PrintView} from './personalisation';
 import {mugPreviewView} from './mug-preview';
@@ -7,7 +8,7 @@ import {productPhotoRegions} from './product-photo-regions';
 export function draftTextLayers(draft:Draft):TextLayer[]{return draft.textLayers??(draft.message?[{id:'legacy-message',text:draft.message,fontFamily:draft.fontFamily||fonts[0],fontSize:draft.fontSize||36,color:draft.textColor||'#171717',align:draft.textAlign||'center',weight:600,x:draft.textX||0,y:draft.textY||0,rotation:draft.textRotation||0}]:[]);}
 export function viewSlots(draft:Draft,viewId?:string){return draft.slots.map((slot,index)=>({slot,index})).filter(({slot})=>!slot.viewId||!viewId||slot.viewId===viewId);}
 function wrap(context:CanvasRenderingContext2D,text:string,maxWidth:number){const result:string[]=[];for(const paragraph of text.split('\n')){let line='';for(const word of paragraph.split(/\s+/)){const test=line?line+' '+word:word;if(context.measureText(test).width>maxWidth&&line){result.push(line);line=word;}else line=test;}result.push(line);}return result.slice(0,12);}
-function roundClip(context:CanvasRenderingContext2D,width:number,height:number,shape:PrintView['area']['shape']){context.beginPath();if(shape==='ellipse')context.ellipse(width/2,height/2,width/2,height/2,0,0,Math.PI*2);else if(shape==='rounded')context.roundRect(0,0,width,height,Math.min(width,height)*.12);else context.rect(0,0,width,height);context.clip();}
+function roundClip(context:CanvasRenderingContext2D,width:number,height:number,shape:PrintView['area']['shape']){context.beginPath();if(shape==='heart')context.clip(heartCanvasPath(width,height));else{if(shape==='ellipse')context.ellipse(width/2,height/2,width/2,height/2,0,0,Math.PI*2);else if(shape==='rounded')context.roundRect(0,0,width,height,Math.min(width,height)*.12);else context.rect(0,0,width,height);context.clip();}}
 async function imageBitmap(src:string|Blob){return typeof src==='string'?createImageBitmap(await fetch(src,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('An image could not be loaded.');return r.blob();})):createImageBitmap(src);}
 export async function renderFlatArtwork(draft:Draft,view:PrintView):Promise<HTMLCanvasElement>{
  const canvas=document.createElement('canvas');canvas.width=Math.round(view.printWidth*view.dpi);canvas.height=Math.round(view.printHeight*view.dpi);

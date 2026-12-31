@@ -501,6 +501,7 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
 .shape-icon-ellipse{border-radius:50%}
 .shape-icon-rectangle{border-radius:0}
 .shape-icon-rounded{border-radius:6px}
+.shape-icon-heart{border:0;background:currentColor;clip-path:polygon(50% 97%,43% 91%,33% 82%,22% 71%,12% 59%,5% 47%,2% 36%,3% 25%,9% 15%,18% 9%,28% 7%,36% 11%,43% 18%,50% 27%,57% 18%,64% 11%,72% 7%,82% 9%,91% 15%,97% 25%,98% 36%,95% 47%,88% 59%,78% 71%,67% 82%,57% 91%)}
 
 .admin-upload-zone{display:grid;gap:5px;padding:18px;border:2px dashed #8aa6cc;border-radius:14px;background:#f2f7ff;text-align:center;cursor:pointer}
 .admin-upload-zone:hover,.admin-upload-zone.busy{border-color:#1d4ed8;background:#e8f1ff}
@@ -705,3 +706,5 @@ body:has(.naga-modern-home) .top,body:has(.naga-modern-home) .top .topline a,bod
  .product-customizer[open]>.personalise-editor>.editor-toolbar{order:-2}
  .product-customizer[open]>.personalise-editor>.design-preview{order:-1;position:sticky;top:72px;z-index:6;max-height:44dvh;overflow:auto;background:#fff;box-shadow:0 8px 24px #0d1e3822}
 }
+
+.editor-fit-hint{margin:6px 0 0;font-size:11px;line-height:1.45;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:8px 10px}
